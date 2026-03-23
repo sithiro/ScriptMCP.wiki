@@ -22,16 +22,16 @@
 ## How It Works
 
 ```
-AI Agent ──► MCP Protocol ──► ScriptMCP Server ──► Execute ──┐
-   ▲                                │                        │
-   │                                ▼                        │
-   │                          Roslyn Compiler                │
-   │                                │                        │
-   │                                ▼                        │
-   │                          SQLite Database                │
-   │                       (scripts + assemblies)            │
-   │                                                         │
-   └─────────────────────── Result ◄─────────────────────────┘
+AI Agent ──► MCP Protocol ──► ScriptMCP Server ──► .NET 9 ──► Execute ──┐
+   ▲                                │                                   │
+   │                                ▼                                   │
+   │                          Roslyn Compiler                           │
+   │                                │                                   │
+   │                                ▼                                   │
+   │                          SQLite Database                           │
+   │                       (scripts + assemblies)                       │
+   │                                                                    │
+   └──────────────────────── Result ◄───────────────────────────────────┘
 ```
 
 1. The AI agent calls `create_script` with C# source code
