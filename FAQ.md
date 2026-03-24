@@ -19,7 +19,7 @@ In a SQLite database. Default locations:
 
 ### Can I use multiple databases?
 
-Yes. Use `set_database` to switch at runtime. See [[Database Management]].
+Yes. Just ask the agent to switch databases — e.g., "switch to work.db". See [[Database Management]].
 
 ---
 
@@ -66,7 +66,7 @@ record Point(double X, double Y)
 
 ### My script compiled but gives wrong results. How do I debug?
 
-Use `inspect_script` with `fullInspection=true` to review the stored source. Use `Console.Error.WriteLine()` for debug output that doesn't affect the main result.
+Ask the agent to inspect the script with full details — e.g., "show me the source code for my_script". You can also use `Console.Error.WriteLine()` for debug output that doesn't affect the main result.
 
 ---
 
@@ -87,7 +87,7 @@ Loaded files become separate syntax trees in the Roslyn compilation. C# only all
 
 ### Can I compile a script to a DLL and `#r` it from another script?
 
-You can compile via `compile_script`, but compiled scripts use internal types (top-level statements compile to a non-public `Program` class), so they aren't callable via `#r`. For script-to-script calls, use `ScriptMCP.Call()` or `ScriptMCP.Proc()` instead.
+You can ask the agent to compile a script to a DLL, but compiled scripts use internal types (top-level statements compile to a non-public `Program` class), so they aren't callable via `#r`. For script-to-script calls, use `ScriptMCP.Call()` or `ScriptMCP.Proc()` inside your code instead.
 
 ---
 
@@ -108,7 +108,7 @@ Direct circular dependencies (A calls B, B calls A) are detected and rejected at
 
 ### How do I see output from a scheduled task?
 
-Use `read_scheduled_task` to read the latest output file, or find the files directly in the `output/` directory alongside your database.
+Ask the agent — e.g., "what was the last stock price result?" The agent reads the most recent output file from the `output/` directory alongside your database.
 
 ### What's the difference between normal and append mode?
 
