@@ -89,6 +89,8 @@ You:    say hello to the world
 Agent:  Hello, world!
 ```
 
+Because `hello_world` is the exact match for that request, the agent should prefer it over a more generic greeting script.
+
 The script is now stored in the database. You can call it again anytime.
 
 ## Your First Parameterized Script
@@ -102,8 +104,8 @@ Console.Write($"Hello, {name}! Welcome to ScriptMCP.");
 Now the agent can infer the argument from your request:
 
 ```
-You:    say hello to alice
-Agent:  Hello, alice! Welcome to ScriptMCP.
+You:    say hello to Alice
+Agent:  Hello, Alice! Welcome to ScriptMCP.
 ```
 
 Parameters are auto-parsed from JSON and exposed as typed variables in your code.
