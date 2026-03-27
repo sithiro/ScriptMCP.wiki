@@ -2,6 +2,22 @@
 
 ## Installation
 
+### Single-Command Install
+
+Use the installer script if you want the fastest setup path:
+
+**Windows (PowerShell):**
+```powershell
+powershell -c "irm https://sithiro.github.io/ScriptMCP/install.ps1 | iex"
+```
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://sithiro.github.io/ScriptMCP/install.sh | bash
+```
+
+The installer downloads the latest release for your platform, extracts it into a versioned folder, and prints the binary path you can drop into your MCP client config.
+
 ### From GitHub Releases
 
 Download the latest release for your platform from the [Releases page](https://github.com/sithiro/ScriptMCP/releases):
