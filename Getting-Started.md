@@ -82,10 +82,11 @@ Behind the scenes, the agent calls `create_script`:
 Console.Write("Hello, World!");
 ```
 
-Then calls `call_script` to run it:
+Now you can use it naturally:
 
 ```
-Hello, World!
+You:    say hello to the world
+Agent:  Hello, World!
 ```
 
 The script is now stored in the database. You can call it again anytime.
@@ -98,14 +99,11 @@ The script is now stored in the database. You can call it again anytime.
 Console.Write($"Hello, {name}! Welcome to ScriptMCP.");
 ```
 
-Call it with arguments:
-```json
-{"name": "Alice"}
-```
+Now the agent can infer the argument from your request:
 
-Output:
 ```
-Hello, Alice! Welcome to ScriptMCP.
+You:    say hello to alice
+Agent:  Hello, Alice! Welcome to ScriptMCP.
 ```
 
 Parameters are auto-parsed from JSON and exposed as typed variables in your code.
