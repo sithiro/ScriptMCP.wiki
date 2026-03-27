@@ -18,16 +18,6 @@ curl -fsSL https://sithiro.github.io/ScriptMCP/install.sh | bash
 
 The installer downloads the latest release for your platform, extracts it into a versioned folder, and prints the binary path you can drop into your MCP client config.
 
-### From GitHub Releases
-
-Download the latest release for your platform from the [Releases page](https://github.com/sithiro/ScriptMCP/releases):
-
-- `scriptmcp-win-x64.zip` — Windows x64
-- `scriptmcp-linux-x64.tar.gz` — Linux x64
-- `scriptmcp-osx-arm64.tar.gz` — macOS Apple Silicon
-
-ScriptMCP is self-contained — no .NET SDK required on the target machine.
-
 ### Register With Your AI Client
 
 After installing ScriptMCP, register it with your agent using the printed binary path:
