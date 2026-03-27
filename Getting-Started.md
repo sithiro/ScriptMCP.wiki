@@ -56,6 +56,20 @@ If you prefer manual configuration, use the client-specific settings below.
 }
 ```
 
+**GitHub Copilot / VS Code** (`settings.json` or equivalent MCP settings UI):
+```json
+{
+  "mcp": {
+    "servers": {
+      "scriptmcp": {
+        "command": "path/to/scriptmcp",
+        "args": []
+      }
+    }
+  }
+}
+```
+
 ## Your First Script
 
 Ask your AI agent:
