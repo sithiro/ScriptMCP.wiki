@@ -28,15 +28,27 @@ Download the latest release for your platform from the [Releases page](https://g
 
 ScriptMCP is self-contained — no .NET SDK required on the target machine.
 
-### Configure Your AI Client
+### Register With Your AI Client
 
-Add ScriptMCP to your MCP client configuration.
+After installing ScriptMCP, register it with your agent using the printed binary path:
+
+```bash
+claude mcp add -s user -t stdio scriptmcp -- /path/to/scriptmcp
+codex mcp add scriptmcp -- /path/to/scriptmcp
+code --add-mcp '{"name":"scriptmcp","command":"/path/to/scriptmcp","args":[]}'
+```
+
+- `claude mcp add ...` registers ScriptMCP for Claude Code.
+- `codex mcp add ...` registers ScriptMCP for Codex.
+- `code --add-mcp ...` registers ScriptMCP for GitHub Copilot in VS Code.
+
+If you prefer manual configuration, use the client-specific settings below.
 
 **Claude Desktop** (`claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
-    "ScriptMCP": {
+    "scriptmcp": {
       "command": "path/to/scriptmcp"
     }
   }
@@ -47,7 +59,7 @@ Add ScriptMCP to your MCP client configuration.
 ```json
 {
   "mcpServers": {
-    "ScriptMCP": {
+    "scriptmcp": {
       "command": "path/to/scriptmcp"
     }
   }
