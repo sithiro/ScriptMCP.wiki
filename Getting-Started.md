@@ -110,31 +110,6 @@ Agent:  Hello, Alice! Welcome to ScriptMCP.
 
 Parameters are auto-parsed from JSON and exposed as typed variables in your code.
 
-## Script Lifecycle
-
-```
-create_script  ──►  inspect_script  ──►  call_script
-     │                                        │
-     ▼                                        ▼
-update_script                            call_process
-     │                                   (subprocess)
-     ▼
-delete_script
-```
-
-| Action | Tool | Description |
-|--------|------|-------------|
-| Create | `create_script` | Compile and store a new script |
-| List | `list_scripts` | See all available scripts |
-| Inspect | `inspect_script` | View metadata, parameters, source |
-| Call | `call_script` | Execute in-process |
-| Call (parallel) | `call_process` | Execute as subprocess |
-| Update | `update_script` | Modify one field |
-| Delete | `delete_script` | Remove from database |
-| Export | `export_script` | Save source to a local file |
-| Load | `load_script` | Import source from a local file |
-| Compile | `compile_script` | Recompile and export assembly to DLL |
-
 ## Next Steps
 
 - [[Script Types]] — Understand code vs instructions scripts
