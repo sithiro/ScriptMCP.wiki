@@ -79,14 +79,14 @@ Ask your AI agent:
 Behind the scenes, the agent calls `create_script`:
 
 ```csharp
-Console.Write("Hello, World!");
+Console.Write("Hello, world!");
 ```
 
 Now you can use it naturally:
 
 ```
 You:    say hello to the world
-Agent:  Hello, World!
+Agent:  Hello, world!
 ```
 
 The script is now stored in the database. You can call it again anytime.
@@ -103,7 +103,7 @@ Now the agent can infer the argument from your request:
 
 ```
 You:    say hello to alice
-Agent:  Hello, Alice! Welcome to ScriptMCP.
+Agent:  Hello, alice! Welcome to ScriptMCP.
 ```
 
 Parameters are auto-parsed from JSON and exposed as typed variables in your code.
