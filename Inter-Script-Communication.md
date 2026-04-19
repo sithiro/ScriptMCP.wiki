@@ -123,6 +123,12 @@ This creates a **tail-call chain** where scripts delegate to the AI for orchestr
 
 ## Dependencies
 
-When a script calls another via `ScriptMCP.Call()` or `ScriptMCP.Proc()`, ScriptMCP automatically detects the dependency. Use `inspect_script` to see a script's dependencies.
+ScriptMCP automatically detects dependencies by parsing the script body for:
+
+- **`ScriptMCP.Call("name", ...)`** — in-process invocation of another script.
+- **`ScriptMCP.Proc("name", ...)`** — subprocess invocation of another script.
+- **`#load "name.csx"`** — when the file's basename matches a registered script name.
+
+Detection is pattern-based, so incidental mentions of a script name in comments, string literals, or identifiers do **not** create false-positive dependencies. Use `inspect_script` to see a script's dependencies.
 
 Direct circular dependencies (A calls B and B calls A) are detected and rejected at creation time.

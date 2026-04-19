@@ -43,6 +43,18 @@ All `System.*.dll` assemblies from the .NET 9 runtime are available. This includ
 - `System.Security.Cryptography` — Hashing, encryption
 - `System.IO.Compression` — Zip, GZip
 
+## Disposable Resources
+
+Prefer classic `using (...) {}` statements for disposables instead of `using var ...;`.
+
+```csharp
+using (var doc = JsonDocument.Parse(args[0]))
+{
+    var value = doc.RootElement.GetProperty("key").GetString();
+    Console.Write(value);
+}
+```
+
 ## Not Available
 
 | Library | Alternative |
@@ -108,9 +120,11 @@ Console.Write(response);
 ```csharp
 using System.Text.Json;
 
-var doc = JsonDocument.Parse(args[0]);
-var value = doc.RootElement.GetProperty("key").GetString();
-Console.Write(value);
+using (var doc = JsonDocument.Parse(args[0]))
+{
+    var value = doc.RootElement.GetProperty("key").GetString();
+    Console.Write(value);
+}
 ```
 
 ### Shell Command

@@ -112,7 +112,7 @@ See [[Directives]] for details on building compatible DLLs.
 
 ## Include a Helper File
 
-**helpers/format.cs:**
+**helpers/format.csx:**
 ```csharp
 public static class Fmt
 {
@@ -126,7 +126,7 @@ public static class Fmt
 
 **Script:**
 ```csharp
-#load "C:/helpers/format.cs"
+#load "C:/helpers/format.csx"
 
 Console.Write(Fmt.Box("Hello, World!"));
 ```

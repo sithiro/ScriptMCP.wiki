@@ -101,7 +101,7 @@ Use a test database for experiments:
 Export scripts from one database and import into another:
 
 ```
-> Export get_stock_price to /tmp/get_stock_price.cs
+> Export get_stock_price to /tmp/get_stock_price.csx
 > Switch to team database
-> Load script from /tmp/get_stock_price.cs
+> Load script from /tmp/get_stock_price.csx
 ```

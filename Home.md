@@ -15,7 +15,7 @@
 | [[Database Management]] | Switching databases, multi-db workflows |
 | [[Scheduling]] | Recurring tasks via Task Scheduler / cron |
 | [[CLI Reference]] | Command-line arguments and execution modes |
-| [[MCP Tools Reference]] | All 20 MCP tools with parameters and examples |
+| [[MCP Tools Reference]] | All 21 MCP tools with parameters and examples |
 | [[Cookbook]] | Recipes for common patterns |
 | [[FAQ]] | Frequently asked questions and gotchas |
 
@@ -25,13 +25,13 @@
 AI Agent ──► MCP Protocol ──► ScriptMCP Server ──► .NET 9 ──► Execute ──┐
    ▲                                │                                   │
    │                                ▼                                   │
-   │                          Roslyn Compiler                           │
-   │                                │                                   │
-   │                                ▼                                   │
-   │                          SQLite Database                           │
-   │                       (scripts + assemblies)                       │
-   │                                                                    │
-   └──────────────────────── Result ◄───────────────────────────────────┘
+   │  Token-consume           Roslyn Compiler                           │
+   └────────────────┐               │                                   │
+Terminal            │               ▼                                   │
+Window              │         SQLite Database                           │
+Tabs       Token    │      (scripts + assemblies)                       │
+File       -free    │                                                   │
+Telegram ◄───────── └─────── Output ◄───────────────────────────────────┘
 ```
 
 1. The AI agent calls `create_script` with C# source code
@@ -41,7 +41,7 @@ AI Agent ──► MCP Protocol ──► ScriptMCP Server ──► .NET 9 ─�
 
 ## Key Concepts
 
-- **20 MCP tools** for script lifecycle, execution, database management, and scheduling
+- **21 MCP tools** for script lifecycle, execution, database management, and scheduling
 - **Two script types**: `code` (compiled C#) and `instructions` (plain English workflows)
 - **Roslyn compilation** at creation time — errors are caught before scripts are stored
 - **Inter-script calls** via `ScriptMCP.Call()` (sync) and `ScriptMCP.Proc()` (parallel)

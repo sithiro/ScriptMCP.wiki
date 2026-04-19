@@ -48,6 +48,16 @@ output/get_btc_price.txt
 > Schedule get_btc_price every 5 minutes in append mode
 ```
 
+### Telegram Delivery
+
+Pass `telegram: "true"` (default `telegram.json` beside the database) or a custom path to deliver each execution's output to a Telegram channel.
+
+```
+> Schedule get_btc_price every 5 minutes and send the output to Telegram
+```
+
+For notification-only tasks (no file written), combine with `no_file: true`. See [Telegram Notifications](Telegram-Notifications.md) for full setup and behavior details.
+
 ## Managing Tasks
 
 ### List Tasks

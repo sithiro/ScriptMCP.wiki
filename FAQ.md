@@ -75,7 +75,7 @@ Ask the agent to inspect the script with full details — e.g., "show me the sou
 ### What's the difference between `#r` and `#load`?
 
 - `#r "path.dll"` — references a compiled .NET assembly (DLL). You get access to its types and namespaces.
-- `#load "path.cs"` — includes C# source code from a file as a separate compilation unit. The code must be in classes/structs, not bare statements.
+- `#load "path.csx"` — includes C# source code from a file as a separate compilation unit. The code must be in classes/structs, not bare statements.
 
 ### Why doesn't `#r "nuget: ..."` work?
 

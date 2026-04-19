@@ -66,7 +66,7 @@ Include C# source from an external file as a separate compilation unit.
 ### Syntax
 
 ```csharp
-#load "path/to/helper.cs"
+#load "path/to/helper.csx"
 ```
 
 ### Rules
@@ -79,7 +79,7 @@ Include C# source from an external file as a separate compilation unit.
 
 ### Example
 
-**helper.cs:**
+**helper.csx:**
 ```csharp
 public static class FormatHelper
 {
@@ -93,7 +93,7 @@ public static class FormatHelper
 
 **Script:**
 ```csharp
-#load "C:/helpers/helper.cs"
+#load "C:/helpers/helper.csx"
 
 Console.WriteLine(FormatHelper.Banner("Hello!"));
 ```
@@ -130,7 +130,7 @@ Both directives can be used together:
 
 ```csharp
 #r "C:/libs/DemoLib.dll"
-#load "C:/helpers/FormatHelper.cs"
+#load "C:/helpers/FormatHelper.csx"
 
 var greeting = DemoLib.MathHelper.Greet("ScriptMCP");
 Console.WriteLine(FormatHelper.Banner(greeting));
@@ -147,10 +147,10 @@ Output:
 
 Loaded files can reference other files and DLLs:
 
-**utils.cs:**
+**utils.csx:**
 ```csharp
 #r "C:/libs/MathLib.dll"
-#load "C:/helpers/format.cs"
+#load "C:/helpers/format.csx"
 
 public static class Utils
 {
