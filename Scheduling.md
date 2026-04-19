@@ -1,124 +1,107 @@
 # Scheduling
 
-ScriptMCP can schedule scripts to run at recurring intervals using the OS task scheduler.
+ScriptMCP can schedule scripts to run at recurring intervals using the operating system’s scheduler. This page explains how recurring execution works, how output is stored, how tasks are managed, and how scheduling differs across platforms.
 
-## Platform Support
+## What This Feature Does
+
+Scheduling lets you turn a reusable ScriptMCP script into recurring automation. A task can run on a fixed interval, persist output to files, append to a stable log, rewrite a single stable file, and optionally deliver notifications to Telegram.
+
+## When to Use It
+
+Use scheduling when:
+
+- a script should run repeatedly without manual prompting
+- you want recurring monitoring, checks, reports, or alerts
+- you want output written to stable files over time
+- you want ScriptMCP to behave more like a lightweight automation runtime
+
+## How It Works
+
+Scheduling is backed by the host OS:
 
 | Platform | Backend | Task Format |
-|----------|---------|-------------|
+| -------- | ------- | ----------- |
 | Windows | Task Scheduler (`schtasks`) | `\ScriptMCP\<script> (<interval>m)` |
-| Linux/macOS | cron | Entries tagged `# ScriptMCP:<function_name>` |
+| Linux/macOS | `cron` | entries tagged `# ScriptMCP:<function_name>` |
 
-## Creating a Scheduled Task
+When you create a scheduled task:
 
+1. ScriptMCP registers the task with the OS scheduler
+2. the task is run immediately once after creation
+3. future runs happen at the configured interval
+4. output is written according to the chosen persistence mode
+
+## Main Commands or Tools
+
+- `create_scheduled_task`
+- `read_scheduled_task`
+- `list_scheduled_tasks`
+- `start_scheduled_task`
+- `stop_scheduled_task`
+- `delete_scheduled_task`
+
+## Examples
+
+### Create a recurring task
+
+```text
+You:    schedule get_btc_price to run every 5 minutes
+Agent:  Scheduled task created and started.
 ```
-> Schedule get_btc_price to run every 5 minutes
+
+### Create a task with arguments
+
+```text
+You:    schedule get_stock_price with symbol AAPL every 10 minutes
+Agent:  Scheduled task created and started.
 ```
 
-This calls `create_scheduled_task` with:
-- `function_name`: `get_btc_price`
-- `interval_minutes`: `5`
-
-The task runs **immediately** after creation, then repeats at the specified interval.
-
-### With Arguments
-
-```
-> Schedule get_stock_price with symbol AAPL every 10 minutes
-```
+Underlying task arguments would look like:
 
 ```json
-{"function_name": "get_stock_price", "function_args": "{\"symbol\":\"AAPL\"}", "interval_minutes": 10}
+{"function_name":"get_stock_price","function_args":"{\"symbol\":\"AAPL\"}","interval_minutes":10}
 ```
 
-### Append Mode
+### Append mode
 
-By default, each execution writes to a **timestamped file**:
-```
-output/get_btc_price_2024-01-15_14-30-00.txt
-output/get_btc_price_2024-01-15_14-35-00.txt
-```
+By default, each run creates a timestamped file. With `append: true`, all runs append to a single stable file.
 
-With `append: true`, all executions append to a **single file**:
-```
-output/get_btc_price.txt
+```text
+You:    schedule get_btc_price every 5 minutes in append mode
+Agent:  Scheduled task created and started.
 ```
 
-```
-> Schedule get_btc_price every 5 minutes in append mode
-```
+### Telegram delivery
 
-### Telegram Delivery
-
-Pass `telegram: "true"` (default `telegram.json` beside the database) or a custom path to deliver each execution's output to a Telegram channel.
-
-```
-> Schedule get_btc_price every 5 minutes and send the output to Telegram
+```text
+You:    schedule get_btc_price every 5 minutes and send the output to Telegram
+Agent:  Scheduled task created and started.
 ```
 
-For notification-only tasks (no file written), combine with `no_file: true`. See [Telegram Notifications](Telegram-Notifications.md) for full setup and behavior details.
+## Common Patterns
 
-## Managing Tasks
+- timestamped output for audit/history
+- append mode for rolling logs
+- rewrite mode for “latest result only” dashboards
+- Telegram plus scheduling for alerts
+- test scripts in a test database before scheduling production versions
 
-### List Tasks
+## Pitfalls and Limits
 
-```
-> List my scheduled tasks
-```
+- Windows supports start/stop directly; Linux/macOS cron workflows are more create/delete oriented
+- append, rewrite, and timestamped output modes have different operational tradeoffs
+- if the active database changes later, scheduled tasks may not reflect the database you expected unless created deliberately in the right context
+- Telegram is optional and best-effort, not a hard execution dependency
 
-Shows all ScriptMCP tasks with their script name, interval, and status.
+## Related Pages
 
-### Read Output
+- [[Telegram Notifications]]
+- [[Database Management]]
+- [[CLI Reference]]
+- [[How ScriptMCP Works]]
 
-```
-> Show me the latest output from get_btc_price
-```
+## Next Steps
 
-Calls `read_scheduled_task` — returns the append-mode file if it exists, otherwise the latest timestamped file.
-
-### Start / Stop (Windows)
-
-```
-> Stop the get_btc_price task
-> Start the get_btc_price task
-```
-
-Windows: disables/enables the task in Task Scheduler.
-Linux/macOS: not supported (cron entries are either present or absent).
-
-### Delete
-
-```
-> Delete the get_btc_price scheduled task
-```
-
-Removes the task entirely from the scheduler.
-
-## Output Directory
-
-Scheduled task output is stored in an `output/` directory alongside the active database:
-
-```
-ScriptMCP data directory/
-├── scriptmcp.db
-└── output/
-    ├── get_btc_price.txt           # append mode
-    ├── get_time_2024-01-15_14-30-00.txt  # timestamped
-    └── get_time_2024-01-15_14-35-00.txt  # timestamped
-```
-
-## Example: Price Monitor
-
-```
-> Create a script called btc_monitor that fetches the BTC price and formats it with a timestamp
-> Schedule btc_monitor every 1 minute in append mode
-> (wait a while)
-> Show me the btc_monitor output
-```
-
-The output file accumulates a price log:
-```
-2024-01-15 14:30:00 | BTC: $43,250.00
-2024-01-15 14:31:00 | BTC: $43,275.50
-2024-01-15 14:32:00 | BTC: $43,260.25
-```
+- Read [[Telegram Notifications]] if you want scheduled results pushed to a Telegram channel.
+- Read [[Database Management]] if you want to isolate scheduled scripts by project or environment.
+- Read [[CLI Reference]] if you want the direct CLI equivalents of scheduled output modes.

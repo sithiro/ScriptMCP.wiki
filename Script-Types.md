@@ -1,19 +1,94 @@
 # Script Types
 
-ScriptMCP supports two script types: **code** and **instructions**.
+ScriptMCP supports two script types: `code` and `instructions`. This page explains what each type does, when to use it, how they differ, and the tradeoffs that matter when building a reusable script library.
 
-## Code Scripts
+## What This Covers
 
-Code scripts are C# source compiled and executed at runtime via Roslyn.
+- What `code` scripts are
+- What `instructions` scripts are
+- When to choose one over the other
+- How parameters and compilation behave across the two types
 
-### Basics
+## Why It Matters
 
-- Write top-level C# like a `Program.cs` file
-- Target .NET 9 and C# 13
-- Output via `Console.Write()` or `Console.WriteLine()`
-- Compiled on creation — errors prevent storage
+Choosing the wrong script type leads to brittle workflows. `code` scripts are best when you need deterministic execution and exact behavior. `instructions` scripts are best when the workflow depends on agent judgment, synthesis, or multi-step reasoning across tools.
 
-### Example
+## How It Works
+
+ScriptMCP stores the script type as part of the script definition.
+
+- `code` scripts are compiled C# and executed by the runtime
+- `instructions` scripts are stored as plain text and interpreted by the agent as reusable guidance
+
+Only `code` scripts are compiled into assemblies. `instructions` scripts rely on the agent to follow the stored steps at call time.
+
+## Key Concepts
+
+### `code` scripts
+
+`code` scripts are C# source compiled and executed at runtime.
+
+Characteristics:
+
+- written like top-level `Program.cs` code or classic `Program.Main`
+- compiled on creation
+- blocked from storage if compilation fails
+- best for exact formatting, calculations, API calls, transformations, and deterministic utilities
+
+Example:
+
+```csharp
+Console.Write($"Hello, {name}! Welcome to ScriptMCP.");
+```
+
+### `instructions` scripts
+
+`instructions` scripts are reusable plain-English workflows.
+
+Characteristics:
+
+- stored as text, not compiled
+- read and followed by the agent
+- support parameter substitution such as `{company}`
+- best for synthesis, research, branching workflows, and tasks where agent judgment matters
+
+Example:
+
+```text
+1. Search Yahoo Finance for the ticker symbol matching "{company}"
+2. Retrieve the current stock price and 24-hour change
+3. Return the symbol, company name, exchange, and price
+```
+
+### Parameters
+
+Both script types can use parameters, but `code` scripts expose typed variables directly in execution while `instructions` scripts use parameter substitution in the stored text.
+
+Supported parameter types:
+
+- `string`
+- `int`
+- `long`
+- `double`
+- `float`
+- `bool`
+
+### Compilation behavior
+
+For `code` scripts:
+
+- compilation happens when the script is created
+- compilation also happens on relevant updates
+- failed compilation blocks persistence
+
+For `instructions` scripts:
+
+- there is no Roslyn compilation step
+- the key concern is whether the instructions clearly match the intended workflow
+
+## Examples
+
+### Example: `code` script
 
 ```csharp
 var client = new HttpClient();
@@ -25,74 +100,9 @@ var price = json.RootElement.GetProperty("bitcoin").GetProperty("usd").GetDecima
 Console.Write($"${price:N2}");
 ```
 
-### Parameters
+### Example: `instructions` script
 
-Parameters are defined as a JSON array during creation:
-
-```json
-[
-  {"name": "symbol", "type": "string", "description": "Stock ticker symbol"},
-  {"name": "count", "type": "int", "description": "Number of results"}
-]
-```
-
-Supported types: `string` (default), `int`, `long`, `double`, `float`, `bool`.
-
-Parameters are auto-parsed from the JSON payload and exposed as typed variables:
-
-```csharp
-// Parameters 'symbol' (string) and 'count' (int) are available directly
-Console.Write($"Looking up {symbol}, returning {count} results");
-```
-
-The raw JSON payload is also available via `args[0]` and `scriptArgs` dictionary.
-
-### Code Formats
-
-ScriptMCP supports both top-level statements and classic `Program.Main`:
-
-**Top-level statements:**
-```csharp
-Console.Write("Hello!");
-```
-
-**Classic entry point:**
-```csharp
-class Program
-{
-    static void Main(string[] args)
-    {
-        Console.Write("Hello!");
-    }
-}
-```
-
-### Async Handling
-
-The entry point is not async-friendly by default. For async calls:
-
-```csharp
-// Option 1: .Result
-var response = client.GetStringAsync(url).Result;
-
-// Option 2: .GetAwaiter().GetResult()
-var response = client.GetStringAsync(url).GetAwaiter().GetResult();
-```
-
-## Instructions Scripts
-
-Instructions scripts contain plain English guidance that the AI agent reads and follows.
-
-### Basics
-
-- Not compiled — stored as plain text
-- Agent reads the instructions and follows them to compose a response
-- Support `{paramName}` substitution for dynamic values
-- The raw instruction text is **not** returned to the user
-
-### Example
-
-```
+```text
 1. Search Yahoo Finance for the ticker symbol matching "{company}"
 2. Retrieve the current stock price and 24-hour change
 3. Format the result as:
@@ -100,25 +110,32 @@ Instructions scripts contain plain English guidance that the AI agent reads and 
 4. If the market is closed, note the closing time
 ```
 
-### When to Use Instructions vs Code
+### Choosing between them
 
-| Use Case | Type | Why |
-|----------|------|-----|
-| API calls, data processing | Code | Deterministic, fast, repeatable |
-| Multi-step AI workflows | Instructions | Leverages AI judgment and tool access |
-| Calculations, formatting | Code | Precise, type-safe |
-| Research, summarization | Instructions | AI excels at synthesis |
-| Reusable utilities | Code | Consistent behavior |
-| Complex decision trees | Instructions | Flexible branching |
+| Use Case | Recommended Type | Reason |
+| -------- | ---------------- | ------ |
+| API calls and exact data processing | `code` | Deterministic and repeatable |
+| Research and summarization | `instructions` | Agent judgment matters |
+| Formatting and calculations | `code` | Exact output is easier to guarantee |
+| Multi-step decision workflows | `instructions` | Flexible branching is easier |
+| Reusable utilities | `code` | Stable and exact behavior |
 
-## Compilation
+## Common Pitfalls
 
-Code scripts are compiled via Roslyn on creation. If compilation fails:
+- Using `instructions` when exact deterministic output is required
+- Using `code` when the workflow really needs agent synthesis and tool orchestration
+- Forgetting that only `code` scripts are compiled and blocked on compilation errors
+- Treating parameter substitution in `instructions` like typed runtime variables
 
-1. The script is **not** stored in the database
-2. Error diagnostics are returned to the agent
-3. The agent must fix errors and recreate
+## Related Pages
 
-Only successfully compiled scripts persist. This guarantees every stored script is valid and executable.
+- [[How ScriptMCP Works]]
+- [[Script Lifecycle]]
+- [[Scripting Environment]]
+- [[Output Instructions]]
 
-Updates to source-affecting fields (`body`, `parameters`, `script_type`) trigger automatic recompilation. If recompilation fails, the update is rejected.
+## Next Steps
+
+- Read [[Scripting Environment]] for the runtime capabilities available to `code` scripts.
+- Read [[Output Instructions]] to understand how script results are shaped for presentation.
+- Read [[Script Lifecycle]] to understand how both types are created, inspected, updated, and reused.

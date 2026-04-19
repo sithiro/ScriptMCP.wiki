@@ -1,61 +1,74 @@
 # Output Instructions
 
-Output instructions tell the AI how to format or present a script's result to the user.
+Output instructions tell the agent how to format or present a script result. This page explains how output instructions are attached to script output, how the agent should apply them, and why token preservation matters.
 
-## Setting Output Instructions
+## What This Covers
 
-Output instructions are set during script creation or update:
+- what output instructions are
+- how they are set
+- how they are emitted and consumed
+- exact-output behavior
+- formatting and chaining patterns
 
+## Why It Matters
+
+Script output and agent presentation are not always the same thing. Output instructions let scripts stay focused on generating data while telling the agent how that data should be rendered, summarized, preserved exactly, or chained into another workflow.
+
+## How It Works
+
+The basic model is:
+
+1. A script writes raw output to stdout.
+2. Output instructions may be attached as metadata.
+3. The agent reads the instructions.
+4. The agent presents the result according to those instructions.
+5. The `[Output Instructions]` marker itself is not shown to the user.
+
+## Key Concepts
+
+### Setting output instructions
+
+Output instructions can be stored as part of script metadata during creation or update.
+
+Example:
+
+```text
+outputInstructions: "Present the result as a markdown table with columns: Symbol, Price, Change"
 ```
-create_script(
-  name: "get_stock_price",
-  ...
-  outputInstructions: "Present the result as a markdown table with columns: Symbol, Price, Change"
-)
-```
 
-## How They Work
+### Exact-output behavior
 
-1. Script outputs its raw data to stdout
-2. Output instructions are appended as metadata: `[Output Instructions]: ...`
-3. AI reads the instructions and formats the output accordingly
-4. The `[Output Instructions]` marker is **never shown** to the user
+Some scripts need the agent to preserve the output exactly.
 
-## Examples
+Example:
 
-### Format as Table
-
-```
-outputInstructions: "Present as a markdown table"
-```
-
-### Return Exactly
-
-```
+```text
 outputInstructions: "Return exactly the script output with no added or removed text. Do not wrap, label, summarize, explain, prefix, suffix, restate, or otherwise modify the output."
 ```
 
-### Summarize
+This is especially important when the script output itself is the contract.
 
-```
-outputInstructions: "Summarize the key findings in 3 bullet points"
-```
+### Formatting behavior
 
-### Chain to Another Script
+Output instructions can ask the agent to:
 
-```
+- present as a table
+- summarize findings
+- render in ASCII
+- highlight fields
+- transform raw data into a user-facing format
+
+### Chaining behavior
+
+Output instructions can also describe a follow-on workflow:
+
+```text
 outputInstructions: "Call usd_to_eur with the dollar amount, then present both prices"
 ```
 
-### Render as ASCII
+### Programmatic emission
 
-```
-outputInstructions: "Display inside an ASCII box with a title"
-```
-
-## Embedding Instructions in Code
-
-Scripts can also emit output instructions programmatically:
+Scripts can also emit output instructions directly:
 
 ```csharp
 var data = FetchData();
@@ -63,16 +76,48 @@ Console.Write(data);
 Console.Write("\n[Output Instructions]: Render as a markdown table with headers highlighted");
 ```
 
-This is useful for script chaining — see [[Inter-Script Communication]].
+## Examples
 
-## Token Preservation Rule
+### Format as table
 
-If a script has output instructions, the AI must:
+```text
+outputInstructions: "Present as a markdown table"
+```
 
-- Follow the instructions exactly
-- Preserve the designated output content as strictly as the instructions allow
-- **Not** wrap, label, summarize, explain, prefix, suffix, restate, or otherwise modify the output unless the instructions require it
+### Return exactly
 
-## During Inspection
+```text
+outputInstructions: "Return exactly the script output with no added or removed text."
+```
 
-When viewing a script via `inspect_script`, output instructions are shown as part of the script's metadata — they are not hidden in this context.
+### Summarize
+
+```text
+outputInstructions: "Summarize the key findings in 3 bullet points"
+```
+
+### Chain to another script
+
+```text
+outputInstructions: "Call usd_to_eur with the dollar amount, then present both prices"
+```
+
+## Common Pitfalls
+
+- Treating output instructions like ordinary user-visible output
+- Forgetting that exact-output instructions should suppress extra commentary
+- Using output instructions for behavior that really belongs in the script itself
+- Overloading one script with both data generation and complicated formatting logic when the agent can present it
+
+## Related Pages
+
+- [[Inter-Script Communication]]
+- [[Script Types]]
+- [[How ScriptMCP Works]]
+- [[Terminal and Token-Free Output]]
+
+## Next Steps
+
+- Read [[Inter-Script Communication]] if you are using output instructions to trigger chained workflows.
+- Read [[Script Types]] if you are deciding whether presentation logic belongs in code or in agent-facing instructions.
+- Read [[Terminal and Token-Free Output]] if you want output delivered somewhere other than the chat.

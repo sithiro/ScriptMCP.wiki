@@ -1,140 +1,98 @@
 # FAQ
 
-## General
+This page answers common high-level ScriptMCP questions. It is intentionally short. Detailed failure diagnosis belongs in [[Troubleshooting]], and deeper product behavior belongs in the concept, feature, and reference pages.
+
+## What This Covers
+
+- common first-time questions
+- short answers about installation, storage, script types, runtime limits, and scheduling
+
+## Why It Matters
+
+The FAQ should remove common confusion quickly without forcing users to scan long reference pages. It is not the place for full debugging walkthroughs or full tool documentation.
+
+## How It Works
+
+Use this page when you need a short answer fast. If the answer points to a deeper topic, follow the linked page rather than treating the FAQ as the full explanation.
+
+## Key Concepts
 
 ### What is ScriptMCP?
 
-ScriptMCP is a generative tooling runtime for AI agents. It lets agents create, compile, and execute C# scripts on the fly via the Model Context Protocol (MCP). Unlike traditional MCP servers that ship with a fixed tool set, ScriptMCP lets the agent build its own tools at runtime.
+ScriptMCP is a runtime and reusable toolbelt for AI agents. It lets agents create, store, update, export, import, schedule, and execute reusable C# scripts through MCP rather than relying only on a fixed built-in toolset.
 
 ### Do I need the .NET SDK installed?
 
-No. ScriptMCP is published as a self-contained single-file executable that bundles the .NET 9 runtime. The Roslyn compiler is also embedded.
+No. ScriptMCP is distributed as a self-contained executable and bundles the .NET runtime and Roslyn compiler it needs.
 
-### Where are my scripts stored?
+### Where are scripts stored?
 
-In a SQLite database. Default locations:
-- **Windows**: `%LOCALAPPDATA%\ScriptMCP\scriptmcp.db`
-- **macOS**: `~/Library/Application Support/ScriptMCP/scriptmcp.db`
-- **Linux**: `~/.local/share/ScriptMCP/scriptmcp.db`
+Scripts are stored in a SQLite database. See [[Database Management]] for default paths and multi-database workflows.
 
 ### Can I use multiple databases?
 
-Yes. Just ask the agent to switch databases — e.g., "switch to work.db". See [[Database Management]].
-
----
-
-## Scripting
-
-### Why can't I use `await`?
-
-The generated entry point is not async. Use `.Result` or `.GetAwaiter().GetResult()`:
-
-```csharp
-// Instead of: var response = await client.GetStringAsync(url);
-var response = client.GetStringAsync(url).GetAwaiter().GetResult();
-```
+Yes. ScriptMCP can switch databases at runtime. See [[Database Management]] and [[Multi-Database Workflows]].
 
 ### Can I use NuGet packages?
 
-No. ScriptMCP is self-contained and doesn't depend on the .NET SDK. Use `System.Text.Json` instead of `Newtonsoft.Json`, `HttpClient` instead of RestSharp, etc.
+No. ScriptMCP is self-contained and does not do NuGet restore. Use built-in runtime assemblies or external DLLs via `#r`.
 
-If you have a pre-compiled DLL, you can reference it via the `#r` directive — see [[Directives]].
+### Why can’t I use `await` directly?
 
-### What namespaces are available without `using`?
-
-`System`, `System.Collections.Generic`, `System.Globalization`, `System.IO`, `System.Linq`, `System.Net`, `System.Net.Http`, `System.Text`, `System.Text.RegularExpressions`, `System.Threading.Tasks`.
-
-For anything else, add a `using` directive at the top of your script.
-
-### Can I define classes in my script?
-
-Yes. Top-level scripts can include class, struct, record, and enum definitions:
-
-```csharp
-var p = new Point(3, 4);
-Console.Write($"Distance: {p.Distance():F2}");
-
-record Point(double X, double Y)
-{
-    public double Distance() => Math.Sqrt(X * X + Y * Y);
-}
-```
+The generated entry point is not async-friendly by default. Use `.Result` or `.GetAwaiter().GetResult()` for async calls.
 
 ### What parameter types are supported?
 
-`string` (default), `int`, `long`, `double`, `float`, `bool`.
+`string`, `int`, `long`, `double`, `float`, and `bool`.
 
-### My script compiled but gives wrong results. How do I debug?
+### What is the difference between `#r` and `#load`?
 
-Ask the agent to inspect the script with full details — e.g., "show me the source code for my_script". You can also use `Console.Error.WriteLine()` for debug output that doesn't affect the main result.
+- `#r` references a compiled DLL
+- `#load` includes source from another file as a separate compilation unit
 
----
+See [[Directives]] for the full explanation.
 
-## Directives
+### When should I use `ScriptMCP.Call()` vs `ScriptMCP.Proc()`?
 
-### What's the difference between `#r` and `#load`?
+- use `ScriptMCP.Call()` for synchronous in-process reuse
+- use `ScriptMCP.Proc()` for subprocess and parallel patterns
 
-- `#r "path.dll"` — references a compiled .NET assembly (DLL). You get access to its types and namespaces.
-- `#load "path.csx"` — includes C# source code from a file as a separate compilation unit. The code must be in classes/structs, not bare statements.
+See [[Inter-Script Communication]] and [[Parallel Execution]].
 
-### Why doesn't `#r "nuget: ..."` work?
+### Can I schedule scripts?
 
-ScriptMCP is self-contained and doesn't require or use the .NET SDK. NuGet package resolution needs the SDK's restore infrastructure. Use `#r` with a pre-compiled DLL instead.
+Yes. ScriptMCP supports recurring execution through OS schedulers. See [[Scheduling]] and [[Scheduling Tools]].
 
-### Why must `#load` files use classes?
+## Examples
 
-Loaded files become separate syntax trees in the Roslyn compilation. C# only allows one file to have top-level statements, and that's your main script. Loaded files must wrap their code in classes or structs.
+### Example: switching databases
 
-### Can I compile a script to a DLL and `#r` it from another script?
+```text
+You:    switch to work database
+Agent:  Switched to work.db
+```
 
-You can ask the agent to compile a script to a DLL, but compiled scripts use internal types (top-level statements compile to a non-public `Program` class), so they aren't callable via `#r`. For script-to-script calls, use `ScriptMCP.Call()` or `ScriptMCP.Proc()` inside your code instead.
+### Example: scheduling
 
----
+```text
+You:    schedule get_btc_price every 5 minutes
+Agent:  Scheduled task created and started.
+```
 
-## Inter-Script Communication
+## Common Pitfalls
 
-### When should I use `Call` vs `Proc`?
+- expecting the FAQ to replace the feature and reference pages
+- using the FAQ for debugging when [[Troubleshooting]] is the right page
+- reading a short answer and missing the linked page with the real detail
 
-- `ScriptMCP.Call()` — synchronous, in-process, returns the result string. Use for sequential logic.
-- `ScriptMCP.Proc()` — launches a subprocess, returns a `Process` object. Use when you need parallelism.
+## Related Pages
 
-### Can scripts call each other recursively?
+- [[Troubleshooting]]
+- [[Database Management]]
+- [[Directives]]
+- [[Scheduling]]
 
-Direct circular dependencies (A calls B, B calls A) are detected and rejected at creation time. Indirect chains are allowed but be careful of infinite loops.
+## Next Steps
 
----
-
-## Scheduling
-
-### How do I see output from a scheduled task?
-
-Ask the agent — e.g., "what was the last stock price result?" The agent reads the most recent output file from the `output/` directory alongside your database.
-
-### What's the difference between normal and append mode?
-
-- **Normal**: Each execution creates a new timestamped file (e.g., `script_2024-01-15_14-30-00.txt`)
-- **Append**: All executions write to a single file (`script.txt`)
-
-### Can I schedule with intervals less than 1 minute?
-
-The minimum interval is 1 minute (Task Scheduler / cron limitation).
-
----
-
-## Troubleshooting
-
-### "Compilation failed" but my code looks correct
-
-Common causes:
-1. Missing `using` directive for a non-auto-included namespace
-2. Using a NuGet package or unavailable assembly
-3. Async code without `.Result` / `.GetAwaiter().GetResult()`
-4. Bare functions in `#load` files (must be wrapped in classes)
-
-### Script works in tests but not via MCP
-
-Make sure the MCP server is running the latest build. If you modified the library code, you need to rebuild and restart the MCP server.
-
-### "The file is locked" when rebuilding
-
-The running MCP process locks its DLLs. Stop the MCP server, rebuild, then restart.
+- Read [[Troubleshooting]] if you have a concrete failure or error.
+- Read [[Database Management]], [[Directives]], or [[Scheduling]] for the deeper operational detail behind the short answers here.

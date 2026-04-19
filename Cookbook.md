@@ -1,8 +1,40 @@
 # Cookbook
 
-Practical recipes for common ScriptMCP patterns.
+This page collects practical ScriptMCP patterns you can reuse or adapt. It is the quick-reference recipe layer of the wiki: shorter than a full workflow page, but more concrete than conceptual documentation.
 
-## Fetch JSON from an API
+## Overview
+
+These recipes are meant to solve common implementation problems fast. They are especially useful when you already know roughly what you want to build and need a working pattern to start from.
+
+## Commands or Tools
+
+The recipes below use common ScriptMCP capabilities such as:
+
+- `code` scripts
+- parameter binding
+- `ScriptMCP.Call()`
+- `ScriptMCP.Proc()`
+- `#r`
+- `#load`
+
+## Parameters / Options
+
+Many of these recipes assume:
+
+- `.NET 9` / `C# 13`
+- auto-included namespaces
+- synchronous entrypoint patterns such as `.GetAwaiter().GetResult()`
+- output written through `Console.Write` or `Console.WriteLine`
+
+## Behavior Notes
+
+- Treat these as starting points, not finished production scripts.
+- Prefer small reusable scripts over giant all-in-one scripts.
+- When a pattern becomes central to your workflow, consider moving it into `Example Scripts` or `Common Workflows`.
+
+## Examples
+
+### Fetch JSON from an API
 
 ```csharp
 var client = new HttpClient();
@@ -14,18 +46,17 @@ var price = doc.RootElement.GetProperty("bitcoin").GetProperty("usd").GetDecimal
 Console.Write($"${price:N2}");
 ```
 
-## Parse Command-Line Arguments
+### Parse input JSON manually
 
 ```csharp
 using System.Text.Json;
 
-// Parameters 'symbol' and 'days' are auto-parsed, but you can also parse manually:
 var doc = JsonDocument.Parse(args[0]);
 var symbol = doc.RootElement.GetProperty("symbol").GetString();
 Console.Write($"Looking up {symbol}");
 ```
 
-## Run a Shell Command
+### Run a shell command
 
 ```csharp
 using System.Diagnostics;
@@ -42,7 +73,7 @@ Console.Write(proc.StandardOutput.ReadToEnd());
 proc.WaitForExit();
 ```
 
-## Read and Filter a File
+### Read and filter a file
 
 ```csharp
 var lines = File.ReadAllLines(@"C:\logs\app.log");
@@ -51,7 +82,7 @@ foreach (var line in errors)
     Console.WriteLine(line);
 ```
 
-## Build a Markdown Table
+### Build a markdown table
 
 ```csharp
 var data = new[] {
@@ -69,19 +100,17 @@ foreach (var row in data)
 }
 ```
 
-## Chain Two Scripts
+### Chain two scripts
 
 ```csharp
-// Get price in USD, then convert to EUR
 var usd = ScriptMCP.Call("get_btc_price", "{}").Trim();
 Console.Write(usd);
-Console.Write($"\n[Output Instructions]: Call usd_to_eur to convert this price, then show both.");
+Console.Write("\n[Output Instructions]: Call usd_to_eur to convert this price, then show both.");
 ```
 
-## Parallel API Calls
+### Parallel subprocess calls
 
 ```csharp
-// Launch three scripts simultaneously
 var p1 = ScriptMCP.Proc("get_stock_price", "{\"symbol\":\"AAPL\"}");
 var p2 = ScriptMCP.Proc("get_stock_price", "{\"symbol\":\"MSFT\"}");
 var p3 = ScriptMCP.Proc("get_stock_price", "{\"symbol\":\"GOOGL\"}");
@@ -97,9 +126,7 @@ Console.WriteLine($"MSFT:  {r2.Trim()}");
 Console.WriteLine($"GOOGL: {r3.Trim()}");
 ```
 
-## Reference an External DLL
-
-Build or obtain a .NET class library DLL, then:
+### Reference an external DLL
 
 ```csharp
 #r "C:/libs/MyLibrary.dll"
@@ -108,11 +135,10 @@ var result = MyNamespace.MyClass.DoSomething();
 Console.Write(result);
 ```
 
-See [[Directives]] for details on building compatible DLLs.
+### Include a helper file
 
-## Include a Helper File
+`helpers/format.csx`:
 
-**helpers/format.csx:**
 ```csharp
 public static class Fmt
 {
@@ -124,14 +150,15 @@ public static class Fmt
 }
 ```
 
-**Script:**
+Script:
+
 ```csharp
 #load "C:/helpers/format.csx"
 
 Console.Write(Fmt.Box("Hello, World!"));
 ```
 
-## HTML Output
+### HTML output
 
 ```csharp
 var sb = new StringBuilder();
@@ -148,19 +175,16 @@ File.WriteAllText(path, sb.ToString());
 Console.Write(path);
 ```
 
-## Timer / Benchmark
+### Timer / benchmark
 
 ```csharp
 var sw = System.Diagnostics.Stopwatch.StartNew();
-
-// Do work
 var sum = Enumerable.Range(1, 1_000_000).Sum();
-
 sw.Stop();
 Console.Write($"Sum: {sum:N0} (computed in {sw.ElapsedMilliseconds}ms)");
 ```
 
-## Environment Info
+### Environment info
 
 ```csharp
 Console.WriteLine($"OS:       {Environment.OSVersion}");
@@ -170,3 +194,16 @@ Console.WriteLine($"Cores:    {Environment.ProcessorCount}");
 Console.WriteLine($"Runtime:  {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}");
 Console.WriteLine($"64-bit:   {Environment.Is64BitProcess}");
 ```
+
+## Related Pages
+
+- [[Example Scripts]]
+- [[Common Workflows]]
+- [[Scripting Environment]]
+- [[Directives]]
+
+## Next Steps
+
+- Read [[Example Scripts]] for more complete end-to-end examples rather than isolated patterns.
+- Read [[Common Workflows]] if you want multi-step operational flows instead of code fragments.
+- Read [[Scripting Environment]] and [[Directives]] when adapting these patterns into larger scripts.

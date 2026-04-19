@@ -1,27 +1,18 @@
 # ScriptMCP Wiki
 
-**ScriptMCP** is a generative tooling runtime that lets AI agents create, compile, and execute C# scripts on the fly via the Model Context Protocol (MCP). Scripts persist in a local SQLite database and survive server restarts — no redeployment needed.
+ScriptMCP is a script runtime and reusable toolbelt for AI agents. It lets an agent create, import, compile, store, update, export, and execute reusable C# scripts on the fly with no restart required. Scripts persist in a local SQLite database, can run in-process or out-of-process, can execute in parallel, can be scheduled for recurring execution, and can deliver output back to the agent or directly to terminal windows, terminal tabs, files, or Telegram.
 
-## Quick Links
+## What This Covers
 
-| Page | Description |
-|------|-------------|
-| [[Getting Started]] | Installation, first script, basic concepts |
-| [[Script Types]] | Code scripts vs Instructions scripts |
-| [[Scripting Environment]] | .NET 9 / C# 13, available namespaces, parameter types |
-| [[Directives]] | `#r` (assembly references) and `#load` (file inclusion) |
-| [[Inter-Script Communication]] | `ScriptMCP.Call()`, `ScriptMCP.Proc()`, script chaining |
-| [[Output Instructions]] | Controlling how AI presents script results |
-| [[Database Management]] | Switching databases, multi-db workflows |
-| [[Scheduling]] | Recurring tasks via Task Scheduler / cron |
-| [[CLI Reference]] | Command-line arguments and execution modes |
-| [[MCP Tools Reference]] | All 21 MCP tools with parameters and examples |
-| [[Cookbook]] | Recipes for common patterns |
-| [[FAQ]] | Frequently asked questions and gotchas |
+This page is the landing page for the ScriptMCP wiki. It gives you the fastest entry points into installation, first-use onboarding, core concepts, features, tool reference, recipes, and troubleshooting.
+
+## Why It Matters
+
+ScriptMCP is broader than a simple script runner. It covers the full script lifecycle, database-backed persistence, reusable helper code, scheduling, output routing, and token-saving delivery modes. The wiki needs to reflect that full product surface, not just script creation and execution.
 
 ## How It Works
 
-```
+```text
 AI Agent ──► MCP Protocol ──► ScriptMCP Server ──► .NET 9 ──► Execute ──┐
    ▲                                │                                   │
    │                                ▼                                   │
@@ -34,17 +25,125 @@ File       -free    │                                                   │
 Telegram ◄───────── └─────── Output ◄───────────────────────────────────┘
 ```
 
-1. The AI agent calls `create_script` with C# source code
-2. ScriptMCP compiles it via Roslyn and stores both source and assembly in SQLite
-3. The agent calls `call_script` to execute it — output goes to stdout
-4. Scripts persist across sessions and can be inspected, updated, exported, or scheduled
+1. The agent decides which ScriptMCP tool to use based on your request.
+2. ScriptMCP compiles code scripts with Roslyn and stores both source and compiled assemblies in SQLite.
+3. Scripts can be executed in-process or as subprocesses depending on the task.
+4. Output can go back to the agent or be routed directly to token-free destinations.
+5. Scripts persist across restarts and can be updated, exported, imported, scheduled, chained, and reused across databases.
 
-## Key Concepts
+## What ScriptMCP Can Do
 
-- **21 MCP tools** for script lifecycle, execution, database management, and scheduling
-- **Two script types**: `code` (compiled C#) and `instructions` (plain English workflows)
-- **Roslyn compilation** at creation time — errors are caught before scripts are stored
-- **Inter-script calls** via `ScriptMCP.Call()` (sync) and `ScriptMCP.Proc()` (parallel)
-- **Directives**: `#r` for external DLL references, `#load` for file inclusion
-- **Scheduled tasks** via Windows Task Scheduler or cron
-- **Multiple databases** — switch at runtime without restarting
+- Create, inspect, update, delete, import, export, compile, and search reusable scripts
+- Run code scripts in-process or out-of-process
+- Launch parallel subprocess work with `call_process` and `ScriptMCP.Proc`
+- Persist scripts and assemblies in a local SQLite database
+- Switch between multiple databases at runtime
+- Schedule scripts for recurring execution
+- Route output to the agent, terminal windows, terminal tabs, files, or Telegram
+- Use `#r` and `#load` to build larger reusable script systems
+- Chain scripts together with `ScriptMCP.Call`, `ScriptMCP.Proc`, and output-driven workflows
+
+## Start Here
+
+- [[Getting Started]] for the shortest path from install to first working script
+- [[Installation and Registration]] for client setup and registration details
+- [[First Scripts]] for your first code script, parameterized script, and instructions script
+
+## Browse by Category
+
+### Core Concepts
+
+- [[How ScriptMCP Works]]
+- [[Script Lifecycle]]
+- [[Script Types]]
+- [[Scripting Environment]]
+- [[Directives]]
+- [[Output Instructions]]
+
+### Features
+
+- [[Terminal and Token-Free Output]]
+- [[Telegram Notifications]]
+- [[Scheduling]]
+- [[Database Management]]
+- [[Inter-Script Communication]]
+- [[Import and Export]]
+- [[Parallel Execution]]
+- [[Multi-Database Workflows]]
+
+### Tool Reference
+
+- [[MCP Tools Overview]]
+- [[Script Management Tools]]
+- [[Execution Tools]]
+- [[Database Tools]]
+- [[Scheduling Tools]]
+- [[CLI Reference]]
+
+### Recipes and Support
+
+- [[Cookbook]]
+- [[Common Workflows]]
+- [[Example Scripts]]
+- [[FAQ]]
+- [[Troubleshooting]]
+- [[Limits and Gotchas]]
+
+## Browse by Task
+
+- I want to get ScriptMCP installed and registered: [[Installation and Registration]]
+- I want to create my first reusable script: [[Getting Started]]
+- I want to understand code scripts vs instructions scripts: [[Script Types]]
+- I want to schedule recurring automation: [[Scheduling]]
+- I want to send output to terminal windows, files, or Telegram: [[Terminal and Token-Free Output]] and [[Telegram Notifications]]
+- I want to move scripts in and out of files: [[Import and Export]]
+- I want to split scripts across multiple databases: [[Multi-Database Workflows]]
+- I want exact tool-by-tool documentation: [[MCP Tools Overview]]
+
+## Examples
+
+### Agent example
+
+```text
+You:    create a script that returns exactly the current time
+Agent:  Script 'get_time' created successfully.
+
+You:    what time is it?
+Agent:  10:07:39 pm
+```
+
+### Scheduled example
+
+```text
+You:    schedule get_stock_price to run every 5 minutes with symbol AAPL
+Agent:  Scheduled task created and started.
+
+You:    what was the last stock price result?
+Agent:  AAPL: $266.86 (+3.37, +1.28%)
+```
+
+### Token-free output example
+
+```text
+You:    show me my tech watchlist in a new window
+Agent:  (opens a new Windows Terminal window with the table and returns no table data to the agent)
+```
+
+## Common Pitfalls
+
+- Thinking ScriptMCP only creates scripts. It also supports import/export, scheduling, database switching, output routing, and composition.
+- Looking only at tool reference pages. For actual usage patterns, the feature and recipe pages matter just as much.
+- Expecting the home page to be full reference documentation. It is a navigation page; deeper pages hold the detail.
+
+## Related Pages
+
+- [[Getting Started]]
+- [[Installation and Registration]]
+- [[How ScriptMCP Works]]
+- [[MCP Tools Overview]]
+
+## Next Steps
+
+- Start with [[Getting Started]] if you want the fastest path to first success.
+- Read [[How ScriptMCP Works]] if you want the runtime model first.
+- Jump to [[Scheduling]] or [[Terminal and Token-Free Output]] if you are exploring advanced features.

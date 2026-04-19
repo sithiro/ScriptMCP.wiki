@@ -1,72 +1,74 @@
 # Scripting Environment
 
-ScriptMCP scripts run on **.NET 9** with **C# 13** language features.
+ScriptMCP code scripts run on `.NET 9` with `C# 13` language features. This page explains the runtime environment, auto-included namespaces, parameter model, available references, common patterns, and important constraints.
 
-## Auto-Included Namespaces
+## What This Covers
 
-These namespaces are available without `using` directives:
+- The runtime and language version
+- Auto-included namespaces
+- Additional namespaces and available assemblies
+- Parameter binding and `scriptArgs`
+- Common coding patterns
+- Unsupported or constrained features
+
+## Why It Matters
+
+Most ScriptMCP code scripts are small, but they are still real C# programs. Knowing what is already available, what is not available, and how parameters are exposed prevents wasted time and avoids writing scripts that compile locally but fail in ScriptMCP.
+
+## How It Works
+
+Code scripts are compiled inside the ScriptMCP runtime against the .NET 9 runtime assemblies. ScriptMCP auto-includes a set of common namespaces and binds declared parameters from the input JSON payload so scripts can access them directly as typed variables.
+
+## Key Concepts
+
+### Runtime and language level
+
+- Runtime: `.NET 9`
+- Language: `C# 13`
+
+### Auto-included namespaces
+
+These namespaces are available without extra `using` directives:
 
 | Namespace | Common Uses |
-|-----------|-------------|
-| `System` | Math, Convert, DateTime, Environment |
-| `System.Collections.Generic` | List, Dictionary, HashSet |
-| `System.Globalization` | CultureInfo, number/date formatting |
-| `System.IO` | File, Directory, Path, Stream |
-| `System.Linq` | LINQ queries (.Where, .Select, .OrderBy) |
-| `System.Net` | WebUtility, IPAddress |
-| `System.Net.Http` | HttpClient, HttpRequestMessage |
-| `System.Text` | StringBuilder, Encoding |
-| `System.Text.RegularExpressions` | Regex |
-| `System.Threading.Tasks` | Task, Task\<T\> |
+| --------- | ----------- |
+| `System` | `Math`, `Convert`, `DateTime`, `Environment` |
+| `System.Collections.Generic` | `List`, `Dictionary`, `HashSet` |
+| `System.Globalization` | `CultureInfo`, number/date formatting |
+| `System.IO` | `File`, `Directory`, `Path`, `Stream` |
+| `System.Linq` | LINQ queries |
+| `System.Net` | `WebUtility`, `IPAddress` |
+| `System.Net.Http` | `HttpClient` |
+| `System.Text` | `StringBuilder`, `Encoding` |
+| `System.Text.RegularExpressions` | `Regex` |
+| `System.Threading.Tasks` | `Task`, `Task<T>` |
 
-### Additional Namespaces
+### Additional namespaces
 
-Add any other `System.*` namespace with a `using` directive at the top:
+You can add other runtime namespaces with normal `using` directives:
 
 ```csharp
 using System.Text.Json;
 using System.Diagnostics;
-
-var doc = JsonDocument.Parse(args[0]);
-var proc = Process.Start("cmd", "/c echo hello");
 ```
 
-## Available Assembly References
+### Available assembly references
 
-All `System.*.dll` assemblies from the .NET 9 runtime are available. This includes:
+All `System.*.dll` assemblies from the .NET 9 runtime are available. Common examples include:
 
-- `System.Text.Json` — JSON parsing and serialization
-- `System.Net.Http` — HTTP client
-- `System.Diagnostics.Process` — Shell commands
-- `System.Xml` — XML processing
-- `System.Data` — ADO.NET basics
-- `System.Security.Cryptography` — Hashing, encryption
-- `System.IO.Compression` — Zip, GZip
+- `System.Text.Json`
+- `System.Net.Http`
+- `System.Diagnostics.Process`
+- `System.Xml`
+- `System.Data`
+- `System.Security.Cryptography`
+- `System.IO.Compression`
 
-## Disposable Resources
+### Parameter system
 
-Prefer classic `using (...) {}` statements for disposables instead of `using var ...;`.
+Parameters are declared as metadata and then auto-bound from the JSON payload.
 
-```csharp
-using (var doc = JsonDocument.Parse(args[0]))
-{
-    var value = doc.RootElement.GetProperty("key").GetString();
-    Console.Write(value);
-}
-```
-
-## Not Available
-
-| Library | Alternative |
-|---------|-------------|
-| NuGet packages | Not supported — ScriptMCP is self-contained |
-| `Newtonsoft.Json` | Use `System.Text.Json` |
-| `System.Management` | Use `System.Diagnostics.Process` |
-| External assemblies (by default) | Use `#r` directive — see [[Directives]] |
-
-## Parameter System
-
-### Defining Parameters
+Example parameter declaration:
 
 ```json
 [
@@ -76,39 +78,51 @@ using (var doc = JsonDocument.Parse(args[0]))
 ]
 ```
 
-### Accessing Parameters
-
-Parameters are auto-parsed and available as typed variables:
+Example access:
 
 ```csharp
-// 'city' is string, 'days' is int, 'celsius' is bool
 Console.Write($"Forecast for {city}: {days} days in {(celsius ? "C" : "F")}");
 ```
 
-### Alternative Access
+You also still have:
+
+- `args[0]` for the raw JSON payload
+- `scriptArgs` as a compatibility dictionary of string values
+
+Supported parameter types:
+
+- `string`
+- `int`
+- `long`
+- `double`
+- `float`
+- `bool`
+
+### Disposal pattern
+
+Prefer classic `using (...) {}` statements for disposables:
 
 ```csharp
-// Raw JSON string
-var json = args[0];  // e.g., {"city":"London","days":5,"celsius":true}
-
-// Compatibility dictionary
-var city = scriptArgs["city"];  // always string from dictionary
+using (var doc = JsonDocument.Parse(args[0]))
+{
+    var value = doc.RootElement.GetProperty("key").GetString();
+    Console.Write(value);
+}
 ```
 
-### Supported Types
+### Important limits
 
-| Type | C# Type | JSON Example |
-|------|---------|--------------|
-| `string` | `string` | `"hello"` |
-| `int` | `int` | `42` |
-| `long` | `long` | `9999999999` |
-| `double` | `double` | `3.14` |
-| `float` | `float` | `2.5` |
-| `bool` | `bool` | `true` |
+Not available or constrained:
 
-## Common Patterns
+- NuGet packages are not supported
+- `Newtonsoft.Json` is not available by default; use `System.Text.Json`
+- the generated entry point is not async-friendly by default
+- external assemblies require `#r`
 
-### HTTP Request
+## Examples
+
+### HTTP request
+
 ```csharp
 var client = new HttpClient();
 client.DefaultRequestHeaders.Add("User-Agent", "ScriptMCP/1.0");
@@ -116,7 +130,8 @@ var response = client.GetStringAsync("https://api.example.com/data").GetAwaiter(
 Console.Write(response);
 ```
 
-### JSON Parsing
+### JSON parsing
+
 ```csharp
 using System.Text.Json;
 
@@ -127,7 +142,8 @@ using (var doc = JsonDocument.Parse(args[0]))
 }
 ```
 
-### Shell Command
+### Shell command
+
 ```csharp
 using System.Diagnostics;
 
@@ -141,9 +157,30 @@ Console.Write(proc.StandardOutput.ReadToEnd());
 proc.WaitForExit();
 ```
 
-### File Operations
+### File operations
+
 ```csharp
 var content = File.ReadAllText(@"C:\data\input.txt");
 var lines = content.Split('\n').Where(l => l.Contains("ERROR"));
 Console.Write(string.Join("\n", lines));
 ```
+
+## Common Pitfalls
+
+- Writing scripts that assume NuGet package restore exists
+- Using `await` as though the generated entry point were async-friendly
+- Forgetting that `scriptArgs` values are strings even when typed parameters are also bound
+- Reaching for external assemblies without using `#r`
+
+## Related Pages
+
+- [[Script Types]]
+- [[Directives]]
+- [[How ScriptMCP Works]]
+- [[Script Lifecycle]]
+
+## Next Steps
+
+- Read [[Directives]] if you need external DLL references or loaded helper files.
+- Read [[Script Types]] if you are deciding whether logic belongs in `code` or `instructions`.
+- Read [[Script Lifecycle]] to see how code scripts are created, compiled, updated, and reused.
