@@ -1,6 +1,6 @@
 # MCP Tools Reference
 
-ScriptMCP exposes 20 MCP tools organized into four categories.
+ScriptMCP exposes 21 MCP tools organized into four categories.
 
 ## Script Management (8 tools)
 
@@ -64,7 +64,7 @@ Exports stored source to a local file.
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `name` | string | yes | | Script to export |
-| `path` | string | no | `<name>.cs`/`.txt` | Destination path |
+| `path` | string | no | `<name>.csx`/`.txt` | Destination path |
 
 ### `compile_script`
 Recompiles a code script and exports the assembly as a DLL.
@@ -93,11 +93,19 @@ Executes a script as a subprocess.
 |-----------|------|----------|---------|-------------|
 | `name` | string | yes | | Script to call |
 | `arguments` | string | no | `"{}"` | JSON arguments |
-| `output_mode` | string | no | `"Default"` | `"Default"`, `"WriteNew"`, or `"WriteAppend"` |
+| `output_mode` | string | no | `"Default"` | `"Default"`, `"WriteNew"`, `"WriteAppend"`, or `"WriteRewrite"` |
+| `telegram` | string | no | `""` | `"true"` to use default `telegram.json` beside the database, or a custom path to `telegram.json`. See [Telegram Notifications](Telegram-Notifications.md). |
+| `terminal` | string | no | `""` | Open output in a visible Windows Terminal instead of capturing it. See the terminal mode notes below. Leave empty for headless execution. |
+
+Terminal modes for `call_process`:
+
+- `"window"` — open a new Windows Terminal window for every call
+- `"tabs"` — reuse one named Windows Terminal window and add tabs to it
+- `"self"` — open a new tab in the current agent Windows Terminal window
 
 ---
 
-## Database Management (3 tools)
+## Database Management (4 tools)
 
 ### `get_database`
 Returns the active database path. No parameters.
@@ -118,6 +126,17 @@ Deletes a database file. Two-step confirmation required.
 | `path` | string | yes | | Database to delete |
 | `confirm` | bool | no | `false` | Set true after user confirms |
 
+### `search_scripts`
+Searches stored scripts for a text string or regex pattern. Returns each match prefixed with the script name.
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `query` | string | yes | | Text or regex pattern to search for |
+| `searchIn` | string | no | `"source"` | Field to search: `source`, `name`, `description`, `parameters`, `scripttype`, `codeformat`, `outputinstructions`, `dependson`, `externalrefs`, `all` |
+| `regex` | bool | no | `false` | Treat query as case-insensitive regex |
+
+Source searches return `scriptname: matching line` (line by line). Metadata searches return `scriptname [fieldname]: value`.
+
 ---
 
 ## Scheduling (5 tools)
@@ -130,7 +149,10 @@ Schedules recurring script execution. Runs immediately on creation.
 | `function_name` | string | yes | | Script to schedule |
 | `function_args` | string | no | `"{}"` | JSON arguments |
 | `interval_minutes` | int | yes | | Repeat interval |
-| `append` | bool | no | `false` | Append to single file vs timestamped |
+| `append` | bool | no | `false` | Append to single `<script>.txt` file instead of timestamped files (`--exec-out-append`) |
+| `rewrite` | bool | no | `false` | Overwrite single `<script>.txt` file each run (`--exec-out-rewrite`); takes precedence over `append` |
+| `no_file` | bool | no | `false` | Suppress file output entirely (uses `--exec` instead of `--exec-out`); useful with `telegram` for notification-only tasks |
+| `telegram` | string | no | `""` | `"true"` to use default `telegram.json` beside the database, or a custom path to `telegram.json`. See [Telegram Notifications](Telegram-Notifications.md). |
 
 ### `read_scheduled_task`
 Reads the latest output from a scheduled task.
