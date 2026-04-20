@@ -89,15 +89,3 @@ You:    search script source for yahoo finance
 Agent:  (returns matching script lines)
 ```
 
-## Related Pages
-
-- [[Database Management]]
-- [[Multi-Database Workflows]]
-- [[Script Management Tools]]
-- [[MCP Tools Overview]]
-
-## Next Steps
-
-- Read [[Database Management]] for the operational meaning of the active database.
-- Read [[Multi-Database Workflows]] for project-oriented organization patterns.
-- Read [[Script Management Tools]] for the lifecycle tools used inside the active database.

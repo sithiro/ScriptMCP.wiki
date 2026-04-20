@@ -94,15 +94,3 @@ Console.Write("\n[Output Instructions]: Call usd_to_eur with the dollar amount a
 - direct circular dependencies are rejected
 - sometimes directives or helper files are a better fit than script-to-script calls
 
-## Related Pages
-
-- [[Output Instructions]]
-- [[Parallel Execution]]
-- [[Directives]]
-- [[Script Lifecycle]]
-
-## Next Steps
-
-- Read [[Parallel Execution]] if your main interest is subprocess concurrency.
-- Read [[Output Instructions]] if you want the agent to orchestrate follow-on actions.
-- Read [[Directives]] if shared code files or DLL references fit better than direct script calls.

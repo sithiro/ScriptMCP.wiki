@@ -80,15 +80,3 @@ You:    schedule get_btc_price every 5 minutes
 Agent:  Scheduled task created and started.
 ```
 
-## Related Pages
-
-- [[Script Management Tools]]
-- [[Execution Tools]]
-- [[Database Tools]]
-- [[Scheduling Tools]]
-
-## Next Steps
-
-- Read [[Script Management Tools]] if you want the full script lifecycle reference.
-- Read [[Execution Tools]] if you are focused on `call_script` and `call_process`.
-- Read [[Database Tools]] or [[Scheduling Tools]] for database and automation operations.

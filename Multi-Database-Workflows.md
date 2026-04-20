@@ -77,15 +77,3 @@ Agent:  Script 'get_stock_price' loaded and created.
 - scheduling and adjacent configuration can become confusing if databases are switched casually
 - search and listing only reflect the active database, not every database on disk
 
-## Related Pages
-
-- [[Database Management]]
-- [[Import and Export]]
-- [[Scheduling]]
-- [[Script Lifecycle]]
-
-## Next Steps
-
-- Read [[Database Management]] for the lower-level database controls.
-- Read [[Import and Export]] for the file-based transfer mechanism between databases.
-- Read [[Scheduling]] if your per-project databases also need recurring automation.

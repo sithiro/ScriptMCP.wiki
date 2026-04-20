@@ -96,15 +96,3 @@ Agent:  Database deleted.
 - users often forget that output and adjacent config such as `telegram.json` are tied to the active database context
 - exporting/importing is often a better sharing workflow than keeping unrelated scripts in one database
 
-## Related Pages
-
-- [[Multi-Database Workflows]]
-- [[Import and Export]]
-- [[Scheduling]]
-- [[Script Lifecycle]]
-
-## Next Steps
-
-- Read [[Multi-Database Workflows]] for more deliberate project and environment organization patterns.
-- Read [[Import and Export]] for moving scripts between files and databases.
-- Read [[Scheduling]] if your scheduled automation should be isolated by database.

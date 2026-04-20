@@ -146,15 +146,3 @@ You:    load the script from C:\work\greet.cs
 Agent:  Script 'greet' updated from file.
 ```
 
-## Related Pages
-
-- [[Script Lifecycle]]
-- [[Import and Export]]
-- [[Script Types]]
-- [[MCP Tools Overview]]
-
-## Next Steps
-
-- Read [[Import and Export]] for the file-based workflow around `load_script`, `export_script`, and `compile_script`.
-- Read [[Script Lifecycle]] for the conceptual model behind these tools.
-- Read [[Execution Tools]] once you want to run the scripts you have created.

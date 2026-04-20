@@ -112,15 +112,3 @@ You should now understand the difference between a simple code script, a paramet
 - Forgetting that exported scripts can be reloaded into the database after editing
 - Assuming every natural-language request should create a new script instead of reusing an existing one
 
-## Related Pages
-
-- [[Getting Started]]
-- [[Script Types]]
-- [[Import and Export]]
-- [[Script Lifecycle]]
-
-## Next Steps
-
-- Read [[Script Types]] to understand when to choose `code` vs `instructions`.
-- Read [[Import and Export]] for a deeper treatment of file-based workflows.
-- Read [[Script Lifecycle]] to understand inspection, updating, deletion, and search.

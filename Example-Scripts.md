@@ -82,15 +82,3 @@ Console.Write("\n[Output Instructions]: Present as a markdown table with columns
 Console.Write(Fmt.Box("Hello, World!"));
 ```
 
-## Related Pages
-
-- [[Cookbook]]
-- [[Common Workflows]]
-- [[Script Types]]
-- [[Scripting Environment]]
-
-## Next Steps
-
-- Read [[Cookbook]] for more granular patterns and building blocks.
-- Read [[Common Workflows]] for operational flows around creation, reuse, export, and scheduling.
-- Read [[Scripting Environment]] and [[Directives]] to adapt these examples safely.

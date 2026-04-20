@@ -71,14 +71,3 @@ string GetGreeting() => "Hello!";
 
 Wrap it in a class instead.
 
-## Related Pages
-
-- [[Scripting Environment]]
-- [[Directives]]
-- [[Troubleshooting]]
-- [[FAQ]]
-
-## Next Steps
-
-- Read [[Troubleshooting]] if one of these limits is showing up as a concrete failure.
-- Read [[Scripting Environment]] and [[Directives]] for the detailed rules behind these constraints.

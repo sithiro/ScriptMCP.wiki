@@ -101,13 +101,3 @@ ScriptMCP should be installed, registered with your client, and reachable by the
 - Forgetting to restart or reload the client after changing MCP configuration
 - Assuming registration is the same across all clients; the exact command shape varies
 
-## Related Pages
-
-- [[Getting Started]]
-- [[First Scripts]]
-- [[CLI Reference]]
-
-## Next Steps
-
-- Continue to [[Getting Started]] for the shortest path to first success.
-- Continue to [[First Scripts]] if you want more structured first-use examples.

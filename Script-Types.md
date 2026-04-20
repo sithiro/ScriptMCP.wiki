@@ -116,15 +116,3 @@ Console.Write($"${price:N2}");
 - Forgetting that only `code` scripts are compiled and blocked on compilation errors
 - Treating parameter substitution in `instructions` like typed runtime variables
 
-## Related Pages
-
-- [[How ScriptMCP Works]]
-- [[Script Lifecycle]]
-- [[Scripting Environment]]
-- [[Output Instructions]]
-
-## Next Steps
-
-- Read [[Scripting Environment]] for the runtime capabilities available to `code` scripts.
-- Read [[Output Instructions]] to understand how script results are shaped for presentation.
-- Read [[Script Lifecycle]] to understand how both types are created, inspected, updated, and reused.

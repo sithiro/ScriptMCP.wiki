@@ -127,15 +127,3 @@ Console.WriteLine(FormatHelper.Banner(greeting));
 - Putting top-level statements inside loaded files
 - Building script-to-script interaction through DLL export when `ScriptMCP.Call()` is the better fit
 
-## Related Pages
-
-- [[Scripting Environment]]
-- [[Inter-Script Communication]]
-- [[Script Lifecycle]]
-- [[How ScriptMCP Works]]
-
-## Next Steps
-
-- Read [[Scripting Environment]] for the broader runtime and parameter model.
-- Read [[Inter-Script Communication]] if you are deciding between directives and direct script calls.
-- Read [[Script Lifecycle]] if your directive-based scripts also need import/export and long-term reuse.

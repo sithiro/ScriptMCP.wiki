@@ -97,15 +97,3 @@ What happened:
 - Ignoring the active database and then wondering why scripts are missing
 - Assuming `instructions` scripts behave like compiled code scripts
 
-## Related Pages
-
-- [[Script Lifecycle]]
-- [[Script Types]]
-- [[Database Management]]
-- [[Terminal and Token-Free Output]]
-
-## Next Steps
-
-- Read [[Script Lifecycle]] to understand how scripts move through create, inspect, update, export, and reuse flows.
-- Read [[Script Types]] to understand the difference between `code` and `instructions` scripts.
-- Read [[Database Management]] if you want to understand how persistence and multi-database workflows fit in.

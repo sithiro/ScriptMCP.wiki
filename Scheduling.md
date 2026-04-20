@@ -93,15 +93,3 @@ Agent:  Scheduled task created and started.
 - if the active database changes later, scheduled tasks may not reflect the database you expected unless created deliberately in the right context
 - Telegram is optional and best-effort, not a hard execution dependency
 
-## Related Pages
-
-- [[Telegram Notifications]]
-- [[Database Management]]
-- [[CLI Reference]]
-- [[How ScriptMCP Works]]
-
-## Next Steps
-
-- Read [[Telegram Notifications]] if you want scheduled results pushed to a Telegram channel.
-- Read [[Database Management]] if you want to isolate scheduled scripts by project or environment.
-- Read [[CLI Reference]] if you want the direct CLI equivalents of scheduled output modes.

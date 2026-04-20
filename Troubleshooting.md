@@ -87,15 +87,3 @@ Remember:
 
 - Telegram warnings do not necessarily fail the underlying script run
 
-## Related Pages
-
-- [[FAQ]]
-- [[Database Management]]
-- [[Scheduling]]
-- [[Telegram Notifications]]
-
-## Next Steps
-
-- Read [[FAQ]] if your question is actually conceptual rather than operational.
-- Read [[Database Management]], [[Scheduling]], or [[Telegram Notifications]] if the failure clearly belongs to one of those domains.
-- Read [[Limits and Gotchas]] for known product constraints that may not be bugs.

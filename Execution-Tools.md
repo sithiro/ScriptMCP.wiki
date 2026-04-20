@@ -73,15 +73,3 @@ You:    run get_btc_price and save it to a new output file
 Agent:  (executes with `WriteNew`)
 ```
 
-## Related Pages
-
-- [[Terminal and Token-Free Output]]
-- [[Telegram Notifications]]
-- [[Parallel Execution]]
-- [[MCP Tools Overview]]
-
-## Next Steps
-
-- Read [[Terminal and Token-Free Output]] if the main question is where output should go.
-- Read [[Parallel Execution]] if the main question is subprocess concurrency.
-- Read [[Telegram Notifications]] if the result should be delivered remotely.

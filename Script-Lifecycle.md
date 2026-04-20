@@ -108,15 +108,3 @@ Agent:  Script 'math_helpers' compiled and exported to 'math_helpers.dll'.
 - Forgetting that load/export workflows are part of the lifecycle too
 - Searching manually in prose when `list_scripts` or `search_scripts` should be used
 
-## Related Pages
-
-- [[How ScriptMCP Works]]
-- [[Import and Export]]
-- [[MCP Tools Overview]]
-- [[Script Types]]
-
-## Next Steps
-
-- Read [[Import and Export]] for deeper file-based workflows.
-- Read [[Script Types]] for the behavior differences between `code` and `instructions`.
-- Read [[MCP Tools Overview]] for the exact tool categories that support the lifecycle.

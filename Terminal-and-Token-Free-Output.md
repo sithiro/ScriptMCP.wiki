@@ -79,15 +79,3 @@ Agent:  (executes with timestamped file output)
 - terminal modes are specifically about visible terminal surfaces; file and Telegram workflows solve different delivery problems
 - users sometimes expect terminal mode to return output to chat as well, but it is intentionally token-saving
 
-## Related Pages
-
-- [[Telegram Notifications]]
-- [[Scheduling]]
-- [[CLI Reference]]
-- [[How ScriptMCP Works]]
-
-## Next Steps
-
-- Read [[Telegram Notifications]] if output should be pushed remotely rather than shown locally.
-- Read [[Scheduling]] if token-free output should happen on a recurring basis.
-- Read [[CLI Reference]] if you want the direct command-line versions of the output modes.

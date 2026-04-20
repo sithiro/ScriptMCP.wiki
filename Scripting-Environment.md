@@ -159,15 +159,3 @@ Console.Write(string.Join("\n", lines));
 - Forgetting that `scriptArgs` values are strings even when typed parameters are also bound
 - Reaching for external assemblies without using `#r`
 
-## Related Pages
-
-- [[Script Types]]
-- [[Directives]]
-- [[How ScriptMCP Works]]
-- [[Script Lifecycle]]
-
-## Next Steps
-
-- Read [[Directives]] if you need external DLL references or loaded helper files.
-- Read [[Script Types]] if you are deciding whether logic belongs in `code` or `instructions`.
-- Read [[Script Lifecycle]] to see how code scripts are created, compiled, updated, and reused.

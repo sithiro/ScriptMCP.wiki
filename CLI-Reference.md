@@ -95,15 +95,3 @@ scriptmcp
 scriptmcp --db work.db
 ```
 
-## Related Pages
-
-- [[Execution Tools]]
-- [[Scheduling]]
-- [[Telegram Notifications]]
-- [[Terminal and Token-Free Output]]
-
-## Next Steps
-
-- Read [[Execution Tools]] for the MCP-side equivalents of in-process and subprocess execution.
-- Read [[Scheduling]] if you want recurring execution rather than one-off CLI runs.
-- Read [[Terminal and Token-Free Output]] if you are choosing between chat, terminal, file, and other output targets.

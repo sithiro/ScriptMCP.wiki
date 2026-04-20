@@ -83,15 +83,3 @@ Agent:  Script 'math_helpers' compiled and exported to 'math_helpers.dll'.
 - source-affecting updates can trigger recompilation and fail if the code no longer compiles
 - not every cross-script reuse problem should be solved through DLL export; sometimes `ScriptMCP.Call`, `ScriptMCP.Proc`, or `#load` are better fits
 
-## Related Pages
-
-- [[Script Lifecycle]]
-- [[Database Management]]
-- [[Directives]]
-- [[Inter-Script Communication]]
-
-## Next Steps
-
-- Read [[Script Lifecycle]] for the bigger picture of how import/export fits into script maintenance.
-- Read [[Database Management]] if your goal is to move scripts across project databases.
-- Read [[Directives]] if exported or compiled artifacts will be referenced from other scripts.

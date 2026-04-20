@@ -106,15 +106,3 @@ You:    delete the get_btc_price task
 Agent:  Scheduled task deleted.
 ```
 
-## Related Pages
-
-- [[Scheduling]]
-- [[Telegram Notifications]]
-- [[CLI Reference]]
-- [[MCP Tools Overview]]
-
-## Next Steps
-
-- Read [[Scheduling]] for the operational and workflow view of recurring execution.
-- Read [[Telegram Notifications]] if your scheduled tasks should also send remote alerts.
-- Read [[CLI Reference]] if you want the direct file-output equivalents outside MCP.

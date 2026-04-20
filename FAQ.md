@@ -76,14 +76,3 @@ Agent:  Scheduled task created and started.
 - using the FAQ for debugging when [[Troubleshooting]] is the right page
 - reading a short answer and missing the linked page with the real detail
 
-## Related Pages
-
-- [[Troubleshooting]]
-- [[Database Management]]
-- [[Directives]]
-- [[Scheduling]]
-
-## Next Steps
-
-- Read [[Troubleshooting]] if you have a concrete failure or error.
-- Read [[Database Management]], [[Directives]], or [[Scheduling]] for the deeper operational detail behind the short answers here.

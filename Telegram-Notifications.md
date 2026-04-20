@@ -90,15 +90,3 @@ scriptmcp --exec-out-append get_btc_price --telegram
 - long output is chunked, which can affect readability for table-heavy data
 - Telegram delivery is not a replacement for terminal mode when the user wants live local viewing
 
-## Related Pages
-
-- [[Terminal and Token-Free Output]]
-- [[Scheduling]]
-- [[CLI Reference]]
-- [[How ScriptMCP Works]]
-
-## Next Steps
-
-- Read [[Scheduling]] if you want recurring Telegram notifications.
-- Read [[Terminal and Token-Free Output]] if the destination should be local terminal surfaces instead of Telegram.
-- Read [[CLI Reference]] if you want the exact CLI combinations for output persistence and Telegram.

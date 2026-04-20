@@ -91,15 +91,3 @@ You:    show my watchlist in a new window
 Agent:  (opens a terminal window)
 ```
 
-## Related Pages
-
-- [[Cookbook]]
-- [[Example Scripts]]
-- [[Script Lifecycle]]
-- [[Terminal and Token-Free Output]]
-
-## Next Steps
-
-- Read [[Example Scripts]] for larger reusable script examples.
-- Read [[Cookbook]] for more granular implementation fragments.
-- Read [[Script Lifecycle]] if you want the conceptual model behind these workflows.

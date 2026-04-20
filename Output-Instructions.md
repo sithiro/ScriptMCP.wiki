@@ -97,15 +97,3 @@ outputInstructions: "Call usd_to_eur with the dollar amount, then present both p
 - Using output instructions for behavior that really belongs in the script itself
 - Overloading one script with both data generation and complicated formatting logic when the agent can present it
 
-## Related Pages
-
-- [[Inter-Script Communication]]
-- [[Script Types]]
-- [[How ScriptMCP Works]]
-- [[Terminal and Token-Free Output]]
-
-## Next Steps
-
-- Read [[Inter-Script Communication]] if you are using output instructions to trigger chained workflows.
-- Read [[Script Types]] if you are deciding whether presentation logic belongs in code or in agent-facing instructions.
-- Read [[Terminal and Token-Free Output]] if you want output delivered somewhere other than the chat.

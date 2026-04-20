@@ -72,15 +72,3 @@ Console.WriteLine($"NASDAQ: {nasdaqResult.Trim()}");
 - if the calling logic needs a strict sequential dependency, use `ScriptMCP.Call()` instead
 - terminal output and parallel execution often pair well, but they solve different problems
 
-## Related Pages
-
-- [[Inter-Script Communication]]
-- [[Terminal and Token-Free Output]]
-- [[How ScriptMCP Works]]
-- [[Scheduling]]
-
-## Next Steps
-
-- Read [[Inter-Script Communication]] for direct script composition patterns.
-- Read [[Terminal and Token-Free Output]] if your parallel executions should surface visually in multiple tabs or windows.
-- Read [[Scheduling]] if the parallel work should be recurring rather than one-off.

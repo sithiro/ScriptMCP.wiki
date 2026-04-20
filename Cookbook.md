@@ -195,15 +195,3 @@ Console.WriteLine($"Runtime:  {System.Runtime.InteropServices.RuntimeInformation
 Console.WriteLine($"64-bit:   {Environment.Is64BitProcess}");
 ```
 
-## Related Pages
-
-- [[Example Scripts]]
-- [[Common Workflows]]
-- [[Scripting Environment]]
-- [[Directives]]
-
-## Next Steps
-
-- Read [[Example Scripts]] for more complete end-to-end examples rather than isolated patterns.
-- Read [[Common Workflows]] if you want multi-step operational flows instead of code fragments.
-- Read [[Scripting Environment]] and [[Directives]] when adapting these patterns into larger scripts.
