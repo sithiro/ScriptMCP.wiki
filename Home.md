@@ -2,10 +2,6 @@
 
 ScriptMCP is a script runtime and reusable toolbelt for AI agents. It lets an agent create, import, compile, store, update, export, and execute reusable C# scripts on the fly with no restart required. Scripts persist in a local SQLite database, can run in-process or out-of-process, can execute in parallel, can be scheduled for recurring execution, and can deliver output back to the agent or directly to terminal windows, terminal tabs, files, or Telegram.
 
-## Why It Matters
-
-ScriptMCP is broader than a simple script runner. It covers the full script lifecycle, database-backed persistence, reusable helper code, scheduling, output routing, and token-saving delivery modes. The wiki needs to reflect that full product surface, not just script creation and execution.
-
 ## How It Works
 
 ```text

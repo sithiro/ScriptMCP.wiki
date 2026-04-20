@@ -2,10 +2,6 @@
 
 ScriptMCP supports two script types: `code` and `instructions`. This page explains what each type does, when to use it, how they differ, and the tradeoffs that matter when building a reusable script library.
 
-## Why It Matters
-
-Choosing the wrong script type leads to brittle workflows. `code` scripts are best when you need deterministic execution and exact behavior. `instructions` scripts are best when the workflow depends on agent judgment, synthesis, or multi-step reasoning across tools.
-
 ## How It Works
 
 ScriptMCP stores the script type as part of the script definition.

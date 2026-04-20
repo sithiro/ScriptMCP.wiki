@@ -2,10 +2,6 @@
 
 ScriptMCP code scripts run on `.NET 9` with `C# 13` language features. This page explains the runtime environment, auto-included namespaces, parameter model, available references, common patterns, and important constraints.
 
-## Why It Matters
-
-Most ScriptMCP code scripts are small, but they are still real C# programs. Knowing what is already available, what is not available, and how parameters are exposed prevents wasted time and avoids writing scripts that compile locally but fail in ScriptMCP.
-
 ## How It Works
 
 Code scripts are compiled inside the ScriptMCP runtime against the .NET 9 runtime assemblies. ScriptMCP auto-includes a set of common namespaces and binds declared parameters from the input JSON payload so scripts can access them directly as typed variables.

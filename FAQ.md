@@ -2,10 +2,6 @@
 
 This page answers common high-level ScriptMCP questions. It is intentionally short. Detailed failure diagnosis belongs in [[Troubleshooting]], and deeper product behavior belongs in the concept, feature, and reference pages.
 
-## Why It Matters
-
-The FAQ should remove common confusion quickly without forcing users to scan long reference pages. It is not the place for full debugging walkthroughs or full tool documentation.
-
 ## How It Works
 
 Use this page when you need a short answer fast. If the answer points to a deeper topic, follow the linked page rather than treating the FAQ as the full explanation.

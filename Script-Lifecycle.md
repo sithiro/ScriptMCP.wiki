@@ -2,10 +2,6 @@
 
 This page explains how scripts move through ScriptMCP from creation to reuse. It covers creation, storage, inspection, updating, deletion, import/export, compilation, and search.
 
-## Why It Matters
-
-ScriptMCP is valuable because scripts are durable and reusable. Once you understand the lifecycle, it becomes clear that ScriptMCP is not just about generating code. It is about building and maintaining a persistent toolbelt the agent can grow over time.
-
 ## How It Works
 
 The core lifecycle looks like this:

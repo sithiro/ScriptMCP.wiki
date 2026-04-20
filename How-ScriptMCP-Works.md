@@ -2,10 +2,6 @@
 
 This page explains the runtime model behind ScriptMCP. It covers how the agent, MCP server, Roslyn compiler, SQLite database, execution modes, and output routing work together.
 
-## Why It Matters
-
-If you only think of ScriptMCP as “the thing that creates scripts,” you miss most of the product. The core value is that scripts become reusable agent tools: compiled, stored, callable later, chainable, schedulable, and routable to multiple output targets.
-
 ## How It Works
 
 ```text
