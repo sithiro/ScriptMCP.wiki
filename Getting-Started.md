@@ -108,31 +108,4 @@ Once scripts exist in the database, the agent can manage them through the main s
 | Load | `load_script` | Load source from a local file |
 | Compile | `compile_script` | Recompile and export a DLL |
 
-## Expected Result
 
-After these steps, ScriptMCP should be installed, registered, and able to store reusable scripts that the agent can call again later through normal language requests.
-
-## Variations
-
-- If you prefer editor-first authoring, use [[Import and Export]] after your first working script.
-- If you want recurring automation, continue to [[Scheduling]].
-- If you want scripts to write output somewhere other than chat, continue to [[Terminal and Token-Free Output]] or [[Telegram Notifications]].
-
-## Common Pitfalls
-
-- Treating script creation like a one-time code generation step. The main value comes from reuse.
-- Forgetting that scripts persist in a database and survive restarts.
-- Using only simple scripts and missing import/export, scheduling, databases, and output routing.
-
-## Related Pages
-
-- [[Installation and Registration]]
-- [[First Scripts]]
-- [[Script Lifecycle]]
-- [[Script Types]]
-
-## Next Steps
-
-- Read [[First Scripts]] for a more deliberate set of early script examples.
-- Read [[Script Lifecycle]] to understand how scripts are stored, inspected, updated, exported, and reused.
-- Read [[Installation and Registration]] if you need client-specific setup detail.
