@@ -104,8 +104,31 @@ Once scripts exist in the database, the agent can manage them through the main s
 | Call in subprocess | `call_process` | Execute out-of-process |
 | Update | `update_script` | Modify one stored field |
 | Delete | `delete_script` | Remove a stored script |
+| Search | `search_scripts` | Search stored scripts by source or metadata |
 | Export | `export_script` | Write source to a local file |
 | Load | `load_script` | Load source from a local file |
 | Compile | `compile_script` | Recompile and export a DLL |
+
+### 6. Reuse the script through normal language
+
+The point of ScriptMCP is not just to generate code once. After the script is stored, the agent can reuse it later from ordinary requests instead of generating the same tool again.
+
+```text
+You:    say hello to Bob
+Agent:  Hello, Bob! Welcome to ScriptMCP.
+```
+
+That reuse step is what turns ScriptMCP into a persistent toolbelt rather than a one-shot code generator.
+
+### 7. Know where to go next
+
+At this point you have already covered installation, registration, first use, and reuse. The next pages depend on what you want to do next:
+
+- Go to [[First Scripts]] if you want a cleaner set of early examples, including instructions scripts and import/export.
+- Go to [[Script Lifecycle]] if you want to understand inspect, update, delete, export, load, compile, and search in a fuller lifecycle view.
+- Go to [[Script Types]] if you want to understand when to choose `code` vs `instructions`.
+- Go to [[Installation and Registration]] if you need more client-specific setup detail.
+- Go to [[Scheduling]] or [[Terminal and Token-Free Output]] if you want recurring automation or non-chat output.
+
 
 
