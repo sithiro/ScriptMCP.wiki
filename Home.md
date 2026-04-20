@@ -43,63 +43,6 @@ Telegram ◄───────── └─────── Output ◄─�
 - Use `#r` and `#load` to build larger reusable script systems
 - Chain scripts together with `ScriptMCP.Call`, `ScriptMCP.Proc`, and output-driven workflows
 
-## Start Here
-
-- [[Getting Started]] for the shortest path from install to first working script
-- [[Installation and Registration]] for client setup and registration details
-- [[First Scripts]] for your first code script, parameterized script, and instructions script
-
-## Browse by Category
-
-### Core Concepts
-
-- [[How ScriptMCP Works]]
-- [[Script Lifecycle]]
-- [[Script Types]]
-- [[Scripting Environment]]
-- [[Directives]]
-- [[Output Instructions]]
-
-### Features
-
-- [[Terminal and Token-Free Output]]
-- [[Telegram Notifications]]
-- [[Scheduling]]
-- [[Database Management]]
-- [[Inter-Script Communication]]
-- [[Import and Export]]
-- [[Parallel Execution]]
-- [[Multi-Database Workflows]]
-
-### Tool Reference
-
-- [[MCP Tools Overview]]
-- [[Script Management Tools]]
-- [[Execution Tools]]
-- [[Database Tools]]
-- [[Scheduling Tools]]
-- [[CLI Reference]]
-
-### Recipes and Support
-
-- [[Cookbook]]
-- [[Common Workflows]]
-- [[Example Scripts]]
-- [[FAQ]]
-- [[Troubleshooting]]
-- [[Limits and Gotchas]]
-
-## Browse by Task
-
-- I want to get ScriptMCP installed and registered: [[Installation and Registration]]
-- I want to create my first reusable script: [[Getting Started]]
-- I want to understand code scripts vs instructions scripts: [[Script Types]]
-- I want to schedule recurring automation: [[Scheduling]]
-- I want to send output to terminal windows, files, or Telegram: [[Terminal and Token-Free Output]] and [[Telegram Notifications]]
-- I want to move scripts in and out of files: [[Import and Export]]
-- I want to split scripts across multiple databases: [[Multi-Database Workflows]]
-- I want exact tool-by-tool documentation: [[MCP Tools Overview]]
-
 ## Examples
 
 ### Agent example
@@ -129,21 +72,8 @@ You:    show me my tech watchlist in a new window
 Agent:  (opens a new Windows Terminal window with the table and returns no table data to the agent)
 ```
 
-## Common Pitfalls
+## Start Here
 
-- Thinking ScriptMCP only creates scripts. It also supports import/export, scheduling, database switching, output routing, and composition.
-- Looking only at tool reference pages. For actual usage patterns, the feature and recipe pages matter just as much.
-- Expecting the home page to be full reference documentation. It is a navigation page; deeper pages hold the detail.
-
-## Related Pages
-
-- [[Getting Started]]
-- [[Installation and Registration]]
-- [[How ScriptMCP Works]]
-- [[MCP Tools Overview]]
-
-## Next Steps
-
-- Start with [[Getting Started]] if you want the fastest path to first success.
-- Read [[How ScriptMCP Works]] if you want the runtime model first.
-- Jump to [[Scheduling]] or [[Terminal and Token-Free Output]] if you are exploring advanced features.
+- [[Getting Started]] for the shortest path from install to first working script
+- [[Installation and Registration]] for client setup and registration details
+- [[First Scripts]] for your first code script, parameterized script, and instructions script
