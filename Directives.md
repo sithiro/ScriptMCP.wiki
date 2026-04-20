@@ -2,14 +2,6 @@
 
 ScriptMCP supports two C# script directives for extending compilation and reuse: `#r` for assembly references and `#load` for file inclusion. This page explains what they do, how they are resolved, and where they fit into larger script systems.
 
-## What This Covers
-
-- `#r` syntax and behavior
-- `#load` syntax and behavior
-- nested directives
-- path resolution rules
-- common errors and constraints
-
 ## Why It Matters
 
 Without directives, ScriptMCP scripts stay small and isolated. With directives, you can reference external assemblies, load shared helper files, and build larger reusable script ecosystems without copying logic into every script.

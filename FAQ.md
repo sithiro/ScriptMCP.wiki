@@ -2,11 +2,6 @@
 
 This page answers common high-level ScriptMCP questions. It is intentionally short. Detailed failure diagnosis belongs in [[Troubleshooting]], and deeper product behavior belongs in the concept, feature, and reference pages.
 
-## What This Covers
-
-- common first-time questions
-- short answers about installation, storage, script types, runtime limits, and scheduling
-
 ## Why It Matters
 
 The FAQ should remove common confusion quickly without forcing users to scan long reference pages. It is not the place for full debugging walkthroughs or full tool documentation.

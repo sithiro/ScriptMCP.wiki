@@ -2,14 +2,6 @@
 
 Output instructions tell the agent how to format or present a script result. This page explains how output instructions are attached to script output, how the agent should apply them, and why token preservation matters.
 
-## What This Covers
-
-- what output instructions are
-- how they are set
-- how they are emitted and consumed
-- exact-output behavior
-- formatting and chaining patterns
-
 ## Why It Matters
 
 Script output and agent presentation are not always the same thing. Output instructions let scripts stay focused on generating data while telling the agent how that data should be rendered, summarized, preserved exactly, or chained into another workflow.

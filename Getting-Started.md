@@ -2,14 +2,6 @@
 
 This page gets you from installation to your first successful ScriptMCP workflow as quickly as possible. It covers the fastest setup path, your first reusable script, your first parameterized script, and the main actions you can take once scripts are stored.
 
-## What This Covers
-
-- Installing ScriptMCP
-- Registering it with your AI client
-- Creating and using your first script
-- Creating and using your first parameterized script
-- Understanding the basic script lifecycle actions
-
 ## Why It Matters
 
 ScriptMCP is most useful once you understand that scripts are not one-off code snippets. They are compiled, stored, reusable tools that your agent can call again later, inspect, update, export, schedule, and move across databases.
