@@ -18,6 +18,7 @@ The CLI does not use named subcommands. Instead, behavior is selected through ar
 
 - `--db <path>`
 - `--exec <name> [argsJson]`
+- `--exec-stream <name> [argsJson]`
 - `--exec-out <name> [argsJson]`
 - `--exec-out-append <name> [argsJson]`
 - `--exec-out-rewrite <name> [argsJson]`
@@ -29,7 +30,8 @@ The CLI does not use named subcommands. Instead, behavior is selected through ar
 | Argument | Description |
 | -------- | ----------- |
 | `--db <path>` | Use a specific database instead of the default |
-| `--exec <name> [argsJson]` | Execute a script and write to stdout |
+| `--exec <name> [argsJson]` | Execute a script and write buffered output to stdout |
+| `--exec-stream <name> [argsJson]` | Execute a script and stream output to stdout unbuffered |
 | `--exec-out <name> [argsJson]` | Execute and save output to a timestamped file |
 | `--exec-out-append <name> [argsJson]` | Execute and append output to a stable file |
 | `--exec-out-rewrite <name> [argsJson]` | Execute and overwrite a stable file |
@@ -40,6 +42,8 @@ The CLI does not use named subcommands. Instead, behavior is selected through ar
 
 - with no arguments, `scriptmcp` starts as an MCP server
 - if `--db` uses a bare filename, it resolves relative to the default data directory
+- `--exec` buffers all output and writes it when the process exits
+- `--exec-stream` writes each line to stdout as it is produced — use this when the script runs in a loop or produces output incrementally (e.g. the built-in `stream` script)
 - `--exec-out` creates timestamped files
 - `--exec-out-append` appends to one stable file
 - `--exec-out-rewrite` overwrites one stable file each run
@@ -53,6 +57,14 @@ The CLI does not use named subcommands. Instead, behavior is selected through ar
 scriptmcp --exec get_time
 scriptmcp --exec get_stock_price '{"symbol":"AAPL"}'
 ```
+
+### Streaming execution
+
+```bash
+scriptmcp --exec-stream stream '{"scriptName":"get_btc_price","interval":2000}'
+```
+
+Use `--exec-stream` when running scripts that produce output incrementally, such as the built-in `stream` script which loops indefinitely and refreshes a terminal display.
 
 ### With custom database
 

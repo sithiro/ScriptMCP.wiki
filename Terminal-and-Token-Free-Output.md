@@ -66,12 +66,30 @@ You:    run get_btc_price and save each result to a new output file
 Agent:  (executes with timestamped file output)
 ```
 
+### Live streaming display
+
+The built-in `stream` script runs any other script in a continuous loop and refreshes the terminal output at a given interval. This is how you build a live dashboard from any script — the output appears in the terminal and never touches the agent.
+
+```text
+You:    stream get_btc_price in a new window, refresh every 3 seconds
+Agent:  (opens a new terminal window showing the price, refreshing every 3s)
+```
+
+The `stream` script accepts:
+
+- `scriptName` — the script to call on each tick
+- `interval` — milliseconds between refreshes (default `2000`)
+- any additional parameters are forwarded to the target script
+
+Underneath, `stream` uses `--exec-stream` so output is unbuffered and the terminal stays responsive even between ticks.
+
 ## Common Patterns
 
 - watchlist displays in terminal windows
 - matrix or report outputs in terminal tabs
 - large tables written to files instead of chat
 - recurring scheduled outputs written to append or rewrite files
+- live price or status dashboards using the `stream` script
 
 ## Pitfalls and Limits
 

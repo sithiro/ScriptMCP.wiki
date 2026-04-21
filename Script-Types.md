@@ -1,21 +1,21 @@
 # Script Types
 
-ScriptMCP supports two script types: `code` and `instructions`. This page explains what each type does, when to use it, how they differ, and the tradeoffs that matter when building a reusable script library.
+ScriptMCP supports two script types: `code` and `instructions`. Code scripts have an additional `codeFormat` property — `top_level` (default, runnable) or `library` (load-only module). This page explains what each combination does, when to use it, and the tradeoffs that matter.
 
 ## How It Works
 
 ScriptMCP stores the script type as part of the script definition.
 
-- `code` scripts are compiled C# and executed by the runtime
+- `code` scripts are compiled C# and executed (or loaded) by the runtime
 - `instructions` scripts are stored as plain text and interpreted by the agent as reusable guidance
 
 Only `code` scripts are compiled into assemblies. `instructions` scripts rely on the agent to follow the stored steps at call time.
 
 ## Key Concepts
 
-### `code` scripts
+### `code` scripts — `top_level` format (default)
 
-`code` scripts are C# source compiled and executed at runtime.
+Standard runnable scripts written like top-level `Program.cs` source.
 
 Characteristics:
 
@@ -29,6 +29,41 @@ Example:
 ```csharp
 Console.Write($"Hello, {name}! Welcome to ScriptMCP.");
 ```
+
+### `code` scripts — `library` format
+
+Library scripts are compiled C# modules that cannot be executed directly. They exist solely to be included by other scripts via `#load`.
+
+Characteristics:
+
+- must contain classes or structs, not bare top-level statements
+- compiled and stored like any other code script
+- calling them directly returns an error
+- consumed by other scripts with `#load "path.csx"` or by referencing them through the `dependencies` field
+- best for shared helper code, utility classes, and reusable logic that multiple scripts need
+
+Example library script body:
+
+```csharp
+public static class FormatHelper
+{
+    public static string Banner(string text)
+    {
+        var border = new string('=', text.Length + 4);
+        return $"{border}\n| {text} |\n{border}";
+    }
+}
+```
+
+A script that uses it:
+
+```csharp
+#load "C:/helpers/FormatHelper.csx"
+
+Console.Write(FormatHelper.Banner("Hello!"));
+```
+
+To create a library script, set `codeFormat` to `"library"` when calling `create_script`.
 
 ### `instructions` scripts
 
@@ -101,13 +136,14 @@ Console.Write($"${price:N2}");
 
 ### Choosing between them
 
-| Use Case | Recommended Type | Reason |
-| -------- | ---------------- | ------ |
-| API calls and exact data processing | `code` | Deterministic and repeatable |
-| Research and summarization | `instructions` | Agent judgment matters |
-| Formatting and calculations | `code` | Exact output is easier to guarantee |
-| Multi-step decision workflows | `instructions` | Flexible branching is easier |
-| Reusable utilities | `code` | Stable and exact behavior |
+| Use Case | Recommended Type | Format | Reason |
+| -------- | ---------------- | ------ | ------ |
+| API calls and exact data processing | `code` | `top_level` | Deterministic and repeatable |
+| Research and summarization | `instructions` | — | Agent judgment matters |
+| Formatting and calculations | `code` | `top_level` | Exact output is easier to guarantee |
+| Multi-step decision workflows | `instructions` | — | Flexible branching is easier |
+| Reusable utilities | `code` | `top_level` | Stable and exact behavior |
+| Shared helper classes | `code` | `library` | Multiple scripts load the same code |
 
 ## Common Pitfalls
 
@@ -115,4 +151,5 @@ Console.Write($"${price:N2}");
 - Using `code` when the workflow really needs agent synthesis and tool orchestration
 - Forgetting that only `code` scripts are compiled and blocked on compilation errors
 - Treating parameter substitution in `instructions` like typed runtime variables
+- Trying to call a `library` script directly — library scripts can only be consumed via `#load`
 

@@ -56,7 +56,7 @@ Supported fields:
 - `script_type`
 - `body`
 - `output_instructions`
-- `dependencies`
+- `dependencies` — a comma-separated list of script names this script depends on; used to prevent deletion of scripts that other scripts rely on
 
 ### `delete_script`
 
@@ -87,7 +87,7 @@ Exports stored source to a local file.
 | Parameter | Type | Required | Default | Description |
 | --------- | ---- | -------- | ------- | ----------- |
 | `name` | `string` | yes | | Script to export |
-| `path` | `string` | no | `<name>.cs` or `.txt` | Destination path |
+| `path` | `string` | no | `<name>.csx` or `<name>.txt` | Destination path |
 
 ### `compile_script`
 

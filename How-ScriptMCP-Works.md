@@ -28,13 +28,19 @@ The runtime flow is:
 
 ## Key Concepts
 
+### Reusability is the core idea
+
+ScriptMCP is not a code generator. It is a persistent toolbelt. When the agent creates a script, that script is stored and available to every future conversation. The agent is expected to discover existing scripts before doing any work — calling `list_scripts` at the start of a conversation, matching the user's request to a stored script, and calling it directly rather than generating new code.
+
+This means a well-built ScriptMCP library gets more valuable over time. Scripts written today become the tools that answer tomorrow's requests without any code generation.
+
 ### ScriptMCP is database-backed
 
 Scripts are not ephemeral chat artifacts. They persist in a local SQLite database and survive server restarts. This persistence is what makes them reusable tools rather than one-time generated code.
 
 ### ScriptMCP supports two script types
 
-- `code` scripts are compiled C# and executed by the runtime
+- `code` scripts are compiled C# and executed by the runtime; runnable scripts use `top_level` format, shared helper modules use `library` format
 - `instructions` scripts are plain-English workflows the agent follows
 
 ### Execution has multiple modes
