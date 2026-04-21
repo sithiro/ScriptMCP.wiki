@@ -1,71 +1,67 @@
 # ScriptMCP Wiki
 
-ScriptMCP is a script runtime and reusable toolbelt for AI agents. It lets an agent create, import, compile, store, update, export, and execute reusable C# scripts on the fly with no restart required. Scripts persist in a local SQLite database, can run in-process or out-of-process, can execute in parallel, can be scheduled for recurring execution, and can deliver output back to the agent or directly to terminal windows, terminal tabs, files, or Telegram.
+ScriptMCP gives your AI agent a persistent set of tools that grow with you. Instead of generating the same code every conversation, the agent writes a script once, stores it, and reuses it from then on — getting faster and more capable the more you use it.
 
-## How It Works
+## What It Looks Like in Practice
 
 ```text
-AI Agent ──► MCP Protocol ──► ScriptMCP Server ──► .NET 9 ──► Execute ──┐
-   ▲                                │                                   │
-   │                                ▼                                   │
-   │  Token-consume           Roslyn Compiler                           │
-   └────────────────┐               │                                   │
-Terminal            │               ▼                                   │
-Window              │         SQLite Database                           │
-Tabs       Token    │      (scripts + assemblies)                       │
-File       -free    │                                                   │
-Telegram ◄───────── └─────── Output ◄───────────────────────────────────┘
+You:    create a script that returns the current BTC price
+Agent:  Script 'get_btc_price' created successfully.
+
+You:    what's bitcoin at?
+Agent:  $94,821.00
+
+You:    (two weeks later) what's bitcoin at?
+Agent:  $97,340.00
 ```
 
-1. The agent decides which ScriptMCP tool to use based on your request.
-2. ScriptMCP compiles code scripts with Roslyn and stores both source and compiled assemblies in SQLite.
-3. Scripts can be executed in-process or as subprocesses depending on the task.
-4. Output can go back to the agent or be routed directly to token-free destinations.
-5. Scripts persist across restarts and can be updated, exported, imported, scheduled, chained, and reused across databases.
+The second and third requests cost no generation — the agent just called the stored script.
 
-## What ScriptMCP Can Do
+## What You Can Do With It
 
-- Create, inspect, update, delete, import, export, compile, and search reusable scripts
-- Run code scripts in-process or out-of-process
-- Launch parallel subprocess work with `call_process` and `ScriptMCP.Proc`
-- Persist scripts and assemblies in a local SQLite database
-- Switch between multiple databases at runtime
-- Schedule scripts for recurring execution
-- Route output to the agent, terminal windows, terminal tabs, files, or Telegram
-- Use `#r` and `#load` to build larger reusable script systems
-- Chain scripts together with `ScriptMCP.Call`, `ScriptMCP.Proc`, and output-driven workflows
+**Build a personal toolbelt.**
+Ask the agent to create a script for anything repetitive — fetching prices, checking system status, formatting data, calling an API. Every script you create becomes a permanent tool the agent can recognize and reuse.
 
-## Examples
+**Run scripts on a schedule.**
+Schedule any script to run automatically every N minutes. Results are saved to a file or delivered to Telegram — no manual prompting required.
 
-### Agent example
+**Display output without flooding the chat.**
+Open large tables, watchlists, or reports directly in a terminal window. The agent sends output there instead of printing it into the conversation.
 
-```text
-You:    create a script that returns exactly the current time
-Agent:  Script 'get_time' created successfully.
+**Organize scripts by project.**
+Keep work scripts and personal scripts in separate databases. Switch between them at runtime without restarting anything.
 
-You:    what time is it?
-Agent:  10:07:39 pm
-```
+**Build scripts that use other scripts.**
+Scripts can call each other, share helper code, and run in parallel — so small focused scripts compose into larger workflows naturally.
 
-### Scheduled example
+## More Examples
+
+### Scheduling
 
 ```text
-You:    schedule get_stock_price to run every 5 minutes with symbol AAPL
+You:    schedule get_stock_price every 10 minutes with symbol AAPL
 Agent:  Scheduled task created and started.
 
-You:    what was the last stock price result?
+You:    what was the last result?
 Agent:  AAPL: $266.86 (+3.37, +1.28%)
 ```
 
-### Token-free output example
+### Terminal output
 
 ```text
 You:    show me my tech watchlist in a new window
-Agent:  (opens a new Windows Terminal window with the table and returns no table data to the agent)
+Agent:  (opens a Windows Terminal window with the table — nothing printed in chat)
+```
+
+### Live display
+
+```text
+You:    stream get_btc_price in a new window, refresh every 3 seconds
+Agent:  (opens a terminal window that updates the price live)
 ```
 
 ## Start Here
 
-- [[Getting Started]] for the shortest path from install to first working script
-- [[Installation and Registration]] for client setup and registration details
-- [[First Scripts]] for your first code script, parameterized script, and instructions script
+- [[Getting Started]] — install ScriptMCP and create your first script in a few minutes
+- [[Installation and Registration]] — detailed setup for each supported AI client
+- [[First Scripts]] — your first code script, parameterized script, and instructions script
