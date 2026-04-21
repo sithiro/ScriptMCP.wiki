@@ -1,3 +1,4 @@
+
 # FAQ
 
 This page answers common high-level ScriptMCP questions. It is intentionally short. Detailed failure diagnosis belongs in [[Troubleshooting]], and deeper product behavior belongs in the concept, feature, and reference pages.
@@ -69,10 +70,3 @@ Agent:  Switched to work.db
 You:    schedule get_btc_price every 5 minutes
 Agent:  Scheduled task created and started.
 ```
-
-## Common Pitfalls
-
-- expecting the FAQ to replace the feature and reference pages
-- using the FAQ for debugging when [[Troubleshooting]] is the right page
-- reading a short answer and missing the linked page with the real detail
-

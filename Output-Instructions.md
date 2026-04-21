@@ -1,3 +1,4 @@
+
 # Output Instructions
 
 Output instructions tell the agent how to format or present a script result. This page explains how output instructions are attached to script output, how the agent should apply them, and why token preservation matters.
@@ -89,11 +90,3 @@ outputInstructions: "Summarize the key findings in 3 bullet points"
 ```text
 outputInstructions: "Call usd_to_eur with the dollar amount, then present both prices"
 ```
-
-## Common Pitfalls
-
-- Treating output instructions like ordinary user-visible output
-- Forgetting that exact-output instructions should suppress extra commentary
-- Using output instructions for behavior that really belongs in the script itself
-- Overloading one script with both data generation and complicated formatting logic when the agent can present it
-

@@ -1,3 +1,4 @@
+
 # How ScriptMCP Works
 
 This page explains the runtime model behind ScriptMCP. It covers how the agent, MCP server, Roslyn compiler, SQLite database, execution modes, and output routing work together.
@@ -95,11 +96,3 @@ What happened:
 1. The agent selected `call_process`.
 2. ScriptMCP executed the script in a subprocess.
 3. Output was directed to a terminal target instead of being returned through chat.
-
-## Common Pitfalls
-
-- Treating ScriptMCP like a one-shot code generator instead of a persistent script runtime
-- Forgetting that output routing is a first-class feature, not just a convenience
-- Ignoring the active database and then wondering why scripts are missing
-- Assuming `instructions` scripts behave like compiled code scripts
-

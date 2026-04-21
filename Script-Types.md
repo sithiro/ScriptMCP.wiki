@@ -1,3 +1,4 @@
+
 # Script Types
 
 ScriptMCP supports two script types: `code` and `instructions`. Code scripts have an additional `codeFormat` property — `top_level` (default, runnable) or `library` (load-only module). This page explains what each combination does, when to use it, and the tradeoffs that matter.
@@ -144,12 +145,3 @@ Console.Write($"${price:N2}");
 | Multi-step decision workflows | `instructions` | — | Flexible branching is easier |
 | Reusable utilities | `code` | `top_level` | Stable and exact behavior |
 | Shared helper classes | `code` | `library` | Multiple scripts load the same code |
-
-## Common Pitfalls
-
-- Using `instructions` when exact deterministic output is required
-- Using `code` when the workflow really needs agent synthesis and tool orchestration
-- Forgetting that only `code` scripts are compiled and blocked on compilation errors
-- Treating parameter substitution in `instructions` like typed runtime variables
-- Trying to call a `library` script directly — library scripts can only be consumed via `#load`
-

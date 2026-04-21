@@ -1,3 +1,4 @@
+
 # Directives
 
 ScriptMCP supports two C# script directives for extending compilation and reuse: `#r` for assembly references and `#load` for file inclusion. This page explains what they do, how they are resolved, and where they fit into larger script systems.
@@ -119,11 +120,3 @@ Console.WriteLine(FormatHelper.Banner("Hello!"));
 var greeting = DemoLib.MathHelper.Greet("ScriptMCP");
 Console.WriteLine(FormatHelper.Banner(greeting));
 ```
-
-## Common Pitfalls
-
-- Placing directives after normal code
-- Trying to use `#r "nuget: ..."`
-- Putting top-level statements inside loaded files
-- Building script-to-script interaction through DLL export when `ScriptMCP.Call()` is the better fit
-

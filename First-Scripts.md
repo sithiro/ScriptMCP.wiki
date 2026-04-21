@@ -1,3 +1,4 @@
+
 # First Scripts
 
 This page gives you a deliberate set of early ScriptMCP examples so you can learn the core script patterns quickly. It covers a first code script, a first parameterized script, a first instructions script, and a first import/export workflow.
@@ -105,10 +106,3 @@ You should now understand the difference between a simple code script, a paramet
 - If you want terminal-delivered output instead of chat output, continue to [[Terminal and Token-Free Output]].
 - If you want recurring execution, continue to [[Scheduling]].
 - If you want to understand which script type to choose, continue to [[Script Types]].
-
-## Common Pitfalls
-
-- Treating instructions scripts as if they were compiled code scripts
-- Forgetting that exported scripts can be reloaded into the database after editing
-- Assuming every natural-language request should create a new script instead of reusing an existing one
-

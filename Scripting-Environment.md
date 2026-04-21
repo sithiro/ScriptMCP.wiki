@@ -1,3 +1,4 @@
+
 # Scripting Environment
 
 ScriptMCP code scripts run on `.NET 9` with `C# 13` language features. This page explains the runtime environment, auto-included namespaces, parameter model, available references, common patterns, and important constraints.
@@ -151,11 +152,3 @@ var content = File.ReadAllText(@"C:\data\input.txt");
 var lines = content.Split('\n').Where(l => l.Contains("ERROR"));
 Console.Write(string.Join("\n", lines));
 ```
-
-## Common Pitfalls
-
-- Writing scripts that assume NuGet package restore exists
-- Using `await` as though the generated entry point were async-friendly
-- Forgetting that `scriptArgs` values are strings even when typed parameters are also bound
-- Reaching for external assemblies without using `#r`
-

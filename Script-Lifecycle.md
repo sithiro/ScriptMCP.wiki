@@ -1,3 +1,4 @@
+
 # Script Lifecycle
 
 This page explains how scripts move through ScriptMCP from creation to reuse. It covers creation, storage, inspection, updating, deletion, import/export, compilation, and search.
@@ -100,11 +101,3 @@ Agent:  Script 'greet' updated from file.
 You:    compile the math_helpers script to a DLL
 Agent:  Script 'math_helpers' compiled and exported to 'math_helpers.dll'.
 ```
-
-## Common Pitfalls
-
-- Assuming failed code scripts are stored even when compilation fails
-- Updating execution-related fields without realizing recompilation will happen
-- Forgetting that load/export workflows are part of the lifecycle too
-- Searching manually in prose when `list_scripts` or `search_scripts` should be used
-

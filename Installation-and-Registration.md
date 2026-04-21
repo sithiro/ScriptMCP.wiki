@@ -1,3 +1,4 @@
+
 # Installation and Registration
 
 This page explains how to install ScriptMCP and register it with supported AI clients. It is the canonical page for setup, binary registration, and first verification steps.
@@ -94,10 +95,3 @@ If ScriptMCP is registered correctly, the agent should use ScriptMCP tools to cr
 ## Expected Result
 
 ScriptMCP should be installed, registered with your client, and reachable by the agent for script creation and execution.
-
-## Common Pitfalls
-
-- Registering the wrong binary path after install
-- Forgetting to restart or reload the client after changing MCP configuration
-- Assuming registration is the same across all clients; the exact command shape varies
-
