@@ -45,11 +45,19 @@ You:    show me my tech watchlist in a new window
 Agent:  (opens a new Windows Terminal window with the output)
 ```
 
-### New tabs in a shared ScriptMCP terminal window
+### Named window with multiple tabs
+
+You can target a specific named window by mentioning its name in your request. If the window doesn't exist yet it is created; subsequent calls add tabs to it.
 
 ```text
-You:    show AMD, TSLA, and ABTC each in a new tab
-Agent:  (opens three tabs in the ScriptMCP window)
+You:    show DOW gainers and DOW losers in the dow window
+Agent:  (opens a window called "dow" with two tabs, one per script)
+
+You:    show my portfolio in the markets window
+Agent:  (opens or reuses a window called "markets")
+
+You:    show AMD, TSLA, and NVDA each in the watchlist window
+Agent:  (opens three tabs in the "watchlist" window)
 ```
 
 ### New tab in the current terminal
