@@ -31,7 +31,7 @@ The runtime flow is:
 
 ### Reusability is the core idea
 
-ScriptMCP is not a code generator. It is a persistent toolbelt. When the agent creates a script, that script is stored and available to every future conversation. The agent is expected to discover existing scripts before doing any work — calling `list_scripts` at the start of a conversation, matching the user's request to a stored script, and calling it directly rather than generating new code.
+When the agent creates a script, that script is stored and available to every future conversation. The agent is expected to discover existing scripts before doing any work — calling `list_scripts` at the start of a conversation, matching the user's request to a stored script, and calling it directly rather than generating new code.
 
 This means a well-built ScriptMCP library gets more valuable over time. Scripts written today become the tools that answer tomorrow's requests without any code generation.
 
