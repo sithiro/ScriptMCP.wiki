@@ -76,17 +76,4 @@ scriptmcp --exec-out-rewrite get_btc_price --telegram
 scriptmcp --exec-out-append get_btc_price --telegram
 ```
 
-## Common Patterns
-
-- scheduled alerts with `create_scheduled_task`
-- one-off remote delivery with `call_process`
-- Telegram plus file persistence for an audit trail
-- Telegram-only scheduled notifications with `no_file: true`
-
-## Pitfalls and Limits
-
-- missing `telegram.json` does not stop script execution, so delivery failures can be easy to miss
-- Telegram is best-effort unless you explicitly monitor warnings
-- long output is chunked, which can affect readability for table-heavy data
-- Telegram delivery is not a replacement for terminal mode when the user wants live local viewing
 
