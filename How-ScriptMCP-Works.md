@@ -48,7 +48,6 @@ Scripts are not ephemeral chat artifacts. They persist in a local SQLite databas
 
 - `call_script` runs a script in-process
 - `call_process` runs it out-of-process
-- `ScriptMCP.Proc()` allows script-driven subprocess concurrency
 
 ### Output is part of the design
 
