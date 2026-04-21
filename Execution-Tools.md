@@ -27,15 +27,15 @@ Executes a stored script as a subprocess.
 | `arguments` | `string` | no | `"{}"` | JSON arguments |
 | `output_mode` | `string` | no | `"Default"` | `Default`, `WriteNew`, `WriteAppend`, `WriteRewrite` |
 | `telegram` | `string` | no | `""` | `"true"` or a custom `telegram.json` path |
-| `terminal` | `string` | no | `""` | `window`, `tabs`, `self`, or empty |
+| `terminal` | `string` | no | `""` | `new_window`, `named_window`, `new_tab`, or empty (Windows only) |
 
 ## Parameters / Options
 
-Terminal modes for `call_process`:
+Terminal modes for `call_process` (Windows only):
 
-- `"window"` opens a new terminal window per call
-- `"tabs"` reuses a named terminal window and adds tabs
-- `"self"` opens a new tab in the current terminal
+- `"new_window"` opens a new terminal window for every call
+- `"named_window"` reuses one named terminal window and adds a tab for each call
+- `"new_tab"` opens a new tab in the terminal window where the agent is running
 
 Output modes for `call_process`:
 

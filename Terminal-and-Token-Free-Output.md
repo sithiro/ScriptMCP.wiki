@@ -19,11 +19,11 @@ Use token-free output when:
 
 The main tool for terminal delivery is `call_process` with its `terminal` parameter.
 
-Supported terminal modes:
+Supported terminal modes (Windows only):
 
-- `window` opens a brand-new Windows Terminal window
-- `tabs` reuses a named ScriptMCP terminal window and adds tabs
-- `self` opens a new tab in the current agent terminal window
+- `new_window` opens a brand-new Windows Terminal window for every call
+- `named_window` reuses one named ScriptMCP window, adding a new tab for each call
+- `new_tab` opens a new tab inside the terminal window where the agent is running
 
 When terminal mode is enabled, the output is displayed in the terminal target and is not returned to the agent as chat content.
 
