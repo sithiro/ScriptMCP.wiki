@@ -1,6 +1,6 @@
 # ScriptMCP Wiki
 
-ScriptMCP gives your AI agent a persistent set of tools that grow with you. Instead of generating the same code every conversation, the agent writes a script once, stores it, and reuses it from then on — getting faster and more capable the more you use it.
+ScriptMCP gives your AI agent a persistent set of tools that grow with you. Instead of generating the same code every conversation, the agent writes a script once, stores it, and reuses it from then on — getting faster and more capable the more you use it, while preserving tokens by skipping repeated generation and keeping large outputs out of the conversation entirely.
 
 ## What It Looks Like in Practice
 
